@@ -2,11 +2,11 @@
 
 
 """
-Base.@kwdef let define us default vaules and we can still adapt them later, the default values are the values 
-    from the vit.h vit_hparams. (Its a makro)
-    Example call
+Base.@kwdef defines default values that can still be overridden later. The default values are based
+    on vit.h's vit_hparams. (It is a macro.)
+    Example:
     config = ViTHyperparams()
-    # override
+    # Override a default value:
     config = ViTHyperparams(hidden_size=512)
 """
 Base.@kwdef struct ViTHyperparams
@@ -25,7 +25,7 @@ Base.@kwdef struct ViTHyperparams
 
 end
 """
-functions form the vit.h get written externaly 
+Functions from vit.h that are implemented externally.
 """
 function n_enc_head_dim(config::ViTHyperparams)
     return config.hidden_size ÷ config.num_attention_heads
@@ -75,13 +75,13 @@ struct ClassifierHead{T<:AbstractFloat}
 end
 
 """
-Comment for Array Type
+Array types:
 Array{Float32, 1}  # Vector
 Array{Float32, 2}  # Matrix
 Array{Float32, 3}  # 3D tensor
 Array{Float32, 4}  # 4D tensor
 
-Dimensions are in the vit.cpp start at line 512
+The dimensions are defined in vit.cpp, starting at line 512.
 """
 struct ViTImageEncoder{T<:AbstractFloat}
     pe::Array{T,3}
@@ -90,7 +90,7 @@ struct ViTImageEncoder{T<:AbstractFloat}
     proj_w::Array{T,4}
     proj_b::Array{T,3}
 
-    # How to init a vector 
+    # How to initialize a vector:
     # layers = ViTBlock{Float16}[]
     # push!(layers, block)
     layers::Vector{ViTBlock{T}}
@@ -109,7 +109,7 @@ end
 struct ViTImage{T<:Real}
     nx::Int32
     ny::Int32
-    # data has to be uint8 for u8 and Float32 for f32
+    # Data must be UInt8 for u8 and Float32 for f32.
     data::Vector{T}
 end
 
@@ -118,7 +118,7 @@ Base.@kwdef struct ViTParams
     seed::Int32
     n_threads::Int32
     topk::Int32
-    model::String # model path like "../ggml-model-f16.gguf"
-    fname_imp::String # image path like  "../assets/tench.jpg"
+    model::String # Model path, e.g., "../ggml-model-f16.gguf".
+    fname_imp::String # Image path, e.g., "../assets/tench.jpg".
     eps::Float32 =  1e-6
 end
