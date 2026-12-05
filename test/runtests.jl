@@ -1,6 +1,7 @@
 using VisionTransformer
 using Test
-
+# Codex genereted start
 @testset "VisionTransformer.jl" begin
-    # Write your tests here.
+    include("structs_tests.jl")
 end
+# Codex genereted end
