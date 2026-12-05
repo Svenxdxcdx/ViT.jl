@@ -102,14 +102,14 @@ end
 @testset "ViTParams" begin
     params = ViTParams(
         seed=Int32(42), n_threads=Int32(4), topk=Int32(5),
-        model="model.gguf", fname_imp="image.jpg",
+        model="model.gguf", fname_inp="image.jpg",
     )
     @test params.seed == Int32(42)
     @test params.n_threads == Int32(4)
     @test params.topk == Int32(5)
     @test params.model == "model.gguf"
-    @test params.fname_imp == "image.jpg"
+    @test params.fname_inp == "image.jpg"
     @test params.eps == 1f-6
     @test ViTParams(seed=Int32(1), n_threads=Int32(1), topk=1f0,
-                    model="m", fname_imp="i", eps=2f-6).eps == 2f-6
+                    model="m", fname_inp="i", eps=2f-6).eps == 2f-6
 end
