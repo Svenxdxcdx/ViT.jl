@@ -119,6 +119,6 @@ Base.@kwdef struct ViTParams
     n_threads::Int32
     topk::Int32
     model::String # Model path, e.g., "../ggml-model-f16.gguf".
-    fname_imp::String # Image path, e.g., "../assets/tench.jpg".
+    fname_inp::String # Image path, e.g., "../assets/tench.jpg".
     eps::Float32 =  1e-6
 end
