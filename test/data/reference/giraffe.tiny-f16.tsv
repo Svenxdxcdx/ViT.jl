@@ -1,0 +1,1000 @@
+0	1.52374867e-06	tench, Tinca tinca
+1	3.279054e-05	goldfish, Carassius auratus
+2	6.94137416e-05	great white shark, white shark, man-eater, man-eating shark, Carcharodon carcharias
+3	1.76861322e-05	tiger shark, Galeocerdo cuvieri
+4	2.21841838e-05	hammerhead, hammerhead shark
+5	9.23032421e-05	electric ray, crampfish, numbfish, torpedo
+6	7.66532139e-06	stingray
+7	0.00121623091	cock
+8	0.000390292611	hen
+9	0.000202492229	ostrich, Struthio camelus
+10	3.17791419e-05	brambling, Fringilla montifringilla
+11	1.58629555e-05	goldfinch, Carduelis carduelis
+12	5.73302132e-05	house finch, linnet, Carpodacus mexicanus
+13	1.72336649e-06	junco, snowbird
+14	3.9870316e-05	indigo bunting, indigo finch, indigo bird, Passerina cyanea
+15	8.80979642e-05	robin, American robin, Turdus migratorius
+16	2.41537464e-06	bulbul
+17	1.76861322e-05	jay
+18	3.12069051e-06	magpie
+19	6.45430703e-07	chickadee
+20	1.23097607e-06	water ouzel, dipper
+21	0.001974246	kite
+22	9.0919224e-05	bald eagle, American eagle, Haliaeetus leucocephalus
+23	0.000183648313	vulture
+24	6.49423018e-05	great grey owl, great gray owl, Strix nebulosa
+25	6.94137416e-05	European fire salamander, Salamandra salamandra
+26	0.00115576002	common newt, Triturus vulgaris
+27	4.77219473e-05	eft
+28	7.77710666e-05	spotted salamander, Ambystoma maculatum
+29	2.19579505e-07	axolotl, mud puppy, Ambystoma mexicanum
+30	1.29418831e-05	bullfrog, Rana catesbeiana
+31	7.86760065e-05	tree frog, tree-frog
+32	0.000430322601	tailed frog, bell toad, ribbed toad, tailed toad, Ascaphus trui
+33	4.26516544e-06	loggerhead, loggerhead turtle, Caretta caretta
+34	8.35732953e-06	leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea
+35	1.46386344e-06	mud turtle
+36	5.13949126e-05	terrapin
+37	1.59827268e-05	box turtle, box tortoise
+38	0.000581286848	banded gecko
+39	4.41288284e-05	common iguana, iguana, Iguana iguana
+40	4.40489794e-06	American chameleon, anole, Anolis carolinensis
+41	8.74059551e-05	whiptail, whiptail lizard
+42	3.40947081e-05	agama
+43	0.00152539893	frilled lizard, Chlamydosaurus kingi
+44	5.43625629e-06	alligator lizard
+45	9.8691009e-05	Gila monster, Heloderma suspectum
+46	6.45430691e-06	green lizard, Lacerta viridis
+47	8.8789966e-05	African chameleon, Chamaeleo chamaeleon
+48	4.05889409e-07	Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis
+49	5.59994296e-05	African crocodile, Nile crocodile, Crocodylus niloticus
+50	1.01605428e-05	American alligator, Alligator mississipiensis
+51	0.000924948719	triceratops
+52	2.11727875e-05	thunder snake, worm snake, Carphophis amoenus
+53	5.56933492e-06	ringneck snake, ring-necked snake, ring snake
+54	0.000483766926	hognose snake, puff adder, sand viper
+55	6.52084623e-07	green snake, grass snake
+56	7.50562685e-05	king snake, kingsnake
+57	2.57373795e-05	garter snake, grass snake
+58	1.29418831e-05	water snake
+59	1.68743518e-05	vine snake
+60	4.12809495e-05	night snake, Hypsiglena torquata
+61	5.00108981e-05	boa constrictor, Constrictor constrictor
+62	4.12809495e-05	rock python, rock snake, Python sebae
+63	0.000295753649	Indian cobra, Naja naja
+64	1.65682718e-06	green mamba
+65	2.38077428e-05	sea snake
+66	9.8691009e-05	horned viper, cerastes, sand viper, horned asp, Cerastes cornutus
+67	5.66382041e-05	diamondback, diamondback rattlesnake, Crotalus adamanteus
+68	7.02122124e-05	sidewinder, horned rattlesnake, Crotalus cerastes
+69	5.65583605e-07	trilobite
+70	0.00208156044	harvestman, daddy longlegs, Phalangium opilio
+71	0.000328544178	scorpion
+72	0.00209348439	black and gold garden spider, Argiope aurantia
+73	0.0192144047	barn spider, Araneus cavaticus
+74	0.0120192235	garden spider, Aranea diademata
+75	0.000173853739	black widow, Latrodectus mactans
+76	5.73302132e-05	tarantula
+77	0.000259982131	wolf spider, hunting spider
+78	0.00316662923	tick
+79	0.00011487335	centipede
+80	0.00100075023	black grouse
+81	0.000333867327	ptarmigan
+82	0.00136698224	ruffed grouse, partridge, Bonasa umbellus
+83	0.0179198179	prairie chicken, prairie grouse, prairie fowl
+84	0.000152241788	peacock
+85	0.000152241788	quail
+86	0.000643461128	partridge
+87	7.05315983e-07	African grey, African gray, Psittacus erithacus
+88	7.77710666e-05	macaw
+89	5.88206922e-06	sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita
+90	3.25243818e-05	lorikeet
+91	2.75472485e-06	coucal
+92	3.77410615e-05	bee eater
+93	5.49348006e-05	hornbill
+94	3.32962372e-05	hummingbird
+95	8.55694725e-06	jacamar
+96	1.57298782e-05	toucan
+97	5.92199285e-06	drake
+98	8.91625859e-07	red-breasted merganser, Mergus serrator
+99	3.10339055e-05	goose
+100	2.08400925e-05	black swan, Cygnus atratus
+101	9.4538962e-05	tusker
+102	2.375451e-06	echidna, spiny anteater, anteater
+103	3.32696231e-07	platypus, duckbill, duckbilled platypus, duck-billed platypus, Ornithorhynchus anatinus
+104	8.37329862e-05	wallaby, brush kangaroo
+105	3.70623593e-06	koala, koala bear, kangaroo bear, native bear, Phascolarctos cinereus
+106	7.18623824e-07	wombat
+107	0.000463326083	jellyfish
+108	0.00026828624	sea anemone, anemone
+109	6.1149567e-06	brain coral
+110	0.000120409415	flatworm, platyhelminth
+111	9.82651545e-05	nematode, nematode worm, roundworm
+112	4.75356355e-05	conch
+113	0.000142979523	snail
+114	4.88398073e-05	slug
+115	0.00047269481	sea slug, nudibranch
+116	3.94577728e-06	chiton, coat-of-mail shell, sea cradle, polyplacophore
+117	2.51385263e-05	chambered nautilus, pearly nautilus, nautilus
+118	9.17576199e-06	Dungeness crab, Cancer magister
+119	0.000122325742	rock crab, Cancer irroratus
+120	3.65699707e-05	fiddler crab
+121	0.000146918654	king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica
+122	0.000749072235	American lobster, Northern lobster, Maine lobster, Homarus americanus
+123	0.00278336322	spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish
+124	0.000246141979	crayfish, crawfish, crawdad, crawdaddy
+125	2.45662886e-05	hermit crab
+126	0.000115299204	isopod
+127	4.27714258e-05	white stork, Ciconia ciconia
+128	4.12809495e-05	black stork, Ciconia nigra
+129	0.000139679178	spoonbill
+130	0.00011487335	flamingo
+131	1.54903355e-05	little blue heron, Egretta caerulea
+132	4.17866468e-05	American egret, great white heron, Egretta albus
+133	1.36671606e-05	bittern
+134	3.80338315e-05	crane
+135	0.000594914076	limpkin, Aramus pictus
+136	1.75530531e-05	European gallinule, Porphyrio porphyrio
+137	3.42677117e-06	American coot, marsh hen, mud hen, water hen, Fulica americana
+138	0.000604282832	bustard
+139	5.77560641e-05	ruddy turnstone, Arenaria interpres
+140	3.35623954e-05	red-backed sandpiper, dunlin, Erolia alpina
+141	0.00034302313	redshank, Tringa totanus
+142	0.000164591474	dowitcher
+143	9.24895539e-06	oystercatcher, oyster catcher
+144	3.17791419e-05	pelican
+145	5.60925855e-06	king penguin, Aptenodytes patagonica
+146	4.60717747e-05	albatross, mollymawk
+147	3.91916137e-06	grey whale, gray whale, devilfish, Eschrichtius gibbosus, Eschrichtius robustus
+148	6.66057849e-06	killer whale, killer, orca, grampus, sea wolf, Orcinus orca
+149	2.04940875e-06	dugong, Dugong dugon
+150	6.12693402e-05	sea lion
+151	5.19804598e-05	Chihuahua
+152	6.30792056e-06	Japanese spaniel
+153	3.67962025e-06	Maltese dog, Maltese terrier, Maltese
+154	5.19006107e-07	Pekinese, Pekingese, Peke
+155	1.77659786e-06	Shih-Tzu
+156	3.92581541e-07	Blenheim spaniel
+157	4.29843521e-06	papillon
+158	6.56076963e-06	toy terrier
+159	0.00674207555	Rhodesian ridgeback
+160	6.39309073e-05	Afghan hound, Afghan
+161	7.5375654e-05	basset, basset hound
+162	2.84122575e-06	beagle
+163	0.000749072235	bloodhound, sleuthhound
+164	1.76861322e-05	bluetick
+165	0.000319814222	black-and-tan coonhound
+166	1.0899128e-05	Walker hound, Walker foxhound
+167	4.03227823e-05	English foxhound
+168	0.000194720444	redbone
+169	2.02944693e-06	borzoi, Russian wolfhound
+170	9.24895539e-06	Irish wolfhound
+171	1.33544263e-05	Italian greyhound
+172	1.5370566e-05	whippet
+173	7.13300687e-05	Ibizan hound, Ibizan Podenco
+174	5.07029063e-06	Norwegian elkhound, elkhound
+175	7.49231913e-06	otterhound, otter hound
+176	3.79007543e-05	Saluki, gazelle hound
+177	7.85163138e-06	Scottish deerhound, deerhound
+178	0.000552328944	Weimaraner
+179	2.84787966e-05	Staffordshire bullterrier, Staffordshire bull terrier
+180	6.71380985e-06	American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier
+181	6.2081117e-06	Bedlington terrier
+182	2.22906465e-06	Border terrier
+183	7.56418158e-05	Kerry blue terrier
+184	0.000208028301	Irish terrier
+185	1.35606979e-05	Norfolk terrier
+186	7.72520616e-06	Norwich terrier
+187	1.45454787e-05	Yorkshire terrier
+188	5.44823342e-05	wire-haired fox terrier
+189	1.4439016e-05	Lakeland terrier
+190	4.01231637e-06	Sealyham terrier, Sealyham
+191	0.000332376832	Airedale, Airedale terrier
+192	3.99235461e-07	cairn, cairn terrier
+193	5.11021426e-06	Australian terrier
+194	1.8630989e-07	Dandie Dinmont, Dandie Dinmont terrier
+195	6.71380985e-06	Boston bull, Boston terrier
+196	1.10455142e-06	miniature schnauzer
+197	0.000305122376	giant schnauzer
+198	6.24936583e-05	standard schnauzer
+199	1.24494927e-05	Scotch terrier, Scottish terrier, Scottie
+200	3.24711527e-06	Tibetan terrier, chrysanthemum dog
+201	8.18432738e-07	silky terrier, Sydney silky
+202	2.82658712e-05	soft-coated wheaten terrier
+203	3.83266051e-05	West Highland white terrier
+204	7.78509161e-07	Lhasa, Lhasa apso
+205	0.000102576902	flat-coated retriever
+206	3.71555143e-05	curly-coated retriever
+207	3.60110389e-05	golden retriever
+208	0.000633240677	Labrador retriever
+209	0.000169808147	Chesapeake Bay retriever
+210	0.00381221971	German short-haired pointer
+211	0.0673730597	vizsla, Hungarian pointer
+212	4.16269504e-05	English setter
+213	0.000282126392	Irish setter, red setter
+214	4.80945673e-05	Gordon setter
+215	1.97355403e-05	Brittany spaniel
+216	2.63495403e-05	clumber, clumber spaniel
+217	3.07943628e-05	English springer, English springer spaniel
+218	2.9623272e-05	Welsh springer spaniel
+219	2.2543496e-05	cocker spaniel, English cocker spaniel, cocker
+220	9.41663384e-05	Sussex spaniel
+221	0.000141914905	Irish water spaniel
+222	9.4685347e-06	kuvasz
+223	1.83914472e-05	schipperke
+224	0.000234856925	groenendael
+225	6.60069345e-05	malinois
+226	6.71380985e-06	briard
+227	9.67746819e-05	kelpie
+228	0.000251890975	komondor
+229	1.23496839e-05	Old English sheepdog, bobtail
+230	2.08267829e-06	Shetland sheepdog, Shetland sheep dog, Shetland
+231	1.50112537e-05	collie
+232	1.41063201e-05	Border collie
+233	8.40523717e-05	Bouvier des Flandres, Bouviers des Flandres
+234	4.39425166e-05	Rottweiler
+235	0.000305122376	German shepherd, German shepherd dog, German police dog, alsatian
+236	0.00111573003	Doberman, Doberman pinscher
+237	9.90636254e-05	miniature pinscher
+238	1.28420743e-05	Greater Swiss Mountain dog
+239	1.71005865e-06	Bernese mountain dog
+240	3.79007543e-05	Appenzeller
+241	1.1877255e-05	EntleBucher
+242	2.63495403e-05	boxer
+243	5.69043623e-05	bull mastiff
+244	4.29843521e-06	Tibetan mastiff
+245	1.41063201e-05	French bulldog
+246	0.00591762783	Great Dane
+247	7.11969903e-07	Saint Bernard, St Bernard
+248	1.75530531e-05	Eskimo dog, husky
+249	1.13316337e-05	malamute, malemute, Alaskan malamute
+250	2.51385263e-05	Siberian husky
+251	0.0204681102	dalmatian, coach dog, carriage dog
+252	1.84979103e-06	affenpinscher, monkey pinscher, monkey dog
+253	3.60110389e-05	basenji
+254	0.000175237758	pug, pug-dog
+255	5.12352187e-07	Leonberg
+256	5.75431404e-05	Newfoundland, Newfoundland dog
+257	1.76329002e-06	Great Pyrenees
+258	5.66382041e-05	Samoyed, Samoyede
+259	1.01605428e-05	Pomeranian
+260	4.75356355e-05	chow, chow chow
+261	1.62355755e-05	keeshond
+262	5.91400822e-05	Brabancon griffon
+263	4.52466878e-07	Pembroke, Pembroke Welsh corgi
+264	1.47717128e-06	Cardigan, Cardigan Welsh corgi
+265	2.71480121e-06	toy poodle
+266	6.85354223e-07	miniature poodle
+267	4.0189705e-05	standard poodle
+268	1.35606979e-05	Mexican hairless
+269	3.43608663e-05	timber wolf, grey wolf, gray wolf, Canis lupus
+270	4.77219473e-05	white wolf, Arctic wolf, Canis lupus tundrarum
+271	6.94137416e-05	red wolf, maned wolf, Canis rufus, Canis niger
+272	0.000335144869	coyote, prairie wolf, brush wolf, Canis latrans
+273	0.000635795819	dingo, warrigal, warragal, Canis dingo
+274	0.00036090886	dhole, Cuon alpinus
+275	0.00121623091	African hunting dog, hyena dog, Cape hunting dog, Lycaon pictus
+276	0.000340468017	hyena, hyaena
+277	0.000173853739	red fox, Vulpes vulpes
+278	9.84780854e-06	kit fox, Vulpes macrotis
+279	6.10031784e-05	Arctic fox, white fox, Alopex lagopus
+280	3.32962372e-05	grey fox, gray fox, Urocyon cinereoargenteus
+281	0.000433729409	tabby, tabby cat
+282	0.0009394277	tiger cat
+283	5.11021426e-06	Persian cat
+284	2.45662886e-05	Siamese cat, Siamese
+285	7.74516811e-05	Egyptian cat
+286	0.00131502841	cougar, puma, catamount, mountain lion, painter, panther, Felis concolor
+287	0.00131502841	lynx, catamount
+288	0.0163935665	leopard, Panthera pardus
+289	0.000114021648	snow leopard, ounce, Panthera uncia
+290	0.0103226323	jaguar, panther, Panthera onca, Felis onca
+291	0.000345791137	lion, king of beasts, Panthera leo
+292	0.0116717285	tiger, Panthera tigris
+293	0.0723878816	cheetah, chetah, Acinonyx jubatus
+294	0.000212180341	brown bear, bruin, Ursus arctos
+295	8.57025443e-05	American black bear, black bear, Ursus americanus, Euarctos americanus
+296	8.55694725e-06	ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus
+297	3.12069051e-06	sloth bear, Melursus ursinus, Ursus ursinus
+298	1.215672e-05	mongoose
+299	0.000262963091	meerkat, mierkat
+300	0.000188652062	tiger beetle
+301	0.00173491763	ladybug, ladybeetle, lady beetle, ladybird, ladybird beetle
+302	3.77410615e-05	ground beetle, carabid beetle
+303	0.00376111758	long-horned beetle, longicorn, longicorn beetle
+304	0.00107740343	leaf beetle, chrysomelid
+305	3.19388369e-06	dung beetle
+306	2.32488128e-05	rhinoceros beetle
+307	0.000249974633	weevil
+308	3.65699707e-05	fly
+309	0.00146152126	bee
+310	0.000525074487	ant, emmet, pismire
+311	0.0131775383	grasshopper, hopper
+312	0.000366657856	cricket
+313	0.00129458751	walking stick, walkingstick, stick insect
+314	0.000243161019	cockroach, roach
+315	0.00111147156	mantis, mantid
+316	6.12693402e-05	cicada, cicala
+317	2.41803609e-05	leafhopper
+318	0.000996491755	lacewing, lacewing fly
+319	0.0153306425	dragonfly, darning needle, devil's darning needle, sewing needle, snake feeder, snake doctor, mosquito hawk, skeeter hawk
+320	0.000585971226	damselfly
+321	0.00308827264	admiral
+322	0.00695670489	ringlet, ringlet butterfly
+323	0.059469264	monarch, monarch butterfly, milkweed butterfly, Danaus plexippus
+324	0.000169169376	cabbage butterfly
+325	0.00109443755	sulphur butterfly, sulfur butterfly
+326	0.000626001216	lycaenid, lycaenid butterfly
+327	0.00260450575	starfish, sea star
+328	8.53831589e-05	sea urchin
+329	1.61024982e-05	sea cucumber, holothurian
+330	5.13949126e-05	wood rabbit, cottontail, cottontail rabbit
+331	0.00072607625	hare
+332	1.88306058e-05	Angora, Angora rabbit
+333	2.62830008e-06	hamster
+334	2.80130212e-06	porcupine, hedgehog
+335	4.0482475e-05	fox squirrel, eastern fox squirrel, Sciurus niger
+336	3.57448807e-05	marmot
+337	4.19862636e-06	beaver
+338	3.27373095e-06	guinea pig, Cavia cobaya
+339	9.41663384e-05	sorrel
+340	0.0227847416	zebra
+341	2.2357186e-05	hog, pig, grunter, squealer, Sus scrofa
+342	6.66057849e-06	wild boar, boar, Sus scrofa
+343	0.000213777283	warthog
+344	0.000143511847	hippopotamus, hippo, river horse, Hippopotamus amphibius
+345	0.000290004653	ox
+346	5.07029063e-06	water buffalo, water ox, Asiatic buffalo, Bubalus bubalis
+347	0.000412223919	bison
+348	1.33544263e-05	ram, tup
+349	7.77710666e-05	bighorn, bighorn sheep, cimarron, Rocky Mountain bighorn, Rocky Mountain sheep, Ovis canadensis
+350	0.00151943695	ibex, Capra ibex
+351	0.0356215984	hartebeest
+352	0.0318604819	impala, Aepyceros melampus
+353	0.00372364256	gazelle
+354	0.000552328944	Arabian camel, dromedary, Camelus dromedarius
+355	0.000116257368	llama
+356	1.81119831e-05	weasel
+357	1.06462794e-05	mink
+358	2.14921761e-06	polecat, fitch, foulmart, foumart, Mustela putorius
+359	4.12543329e-07	black-footed ferret, ferret, Mustela nigripes
+360	9.4685347e-06	otter
+361	2.6948394e-06	skunk, polecat, wood pussy
+362	3.7261978e-07	badger
+363	1.02403901e-05	armadillo
+364	1.06462794e-05	three-toed sloth, ai, Bradypus tridactylus
+365	0.000465029472	orangutan, orang, orangutang, Pongo pygmaeus
+366	0.000262963091	gorilla, Gorilla gorilla
+367	0.000188652062	chimpanzee, chimp, Pan troglodytes
+368	0.000373897317	gibbon, Hylobates lar
+369	0.000122751604	siamang, Hylobates syndactylus, Symphalangus syndactylus
+370	6.92008143e-07	guenon, guenon monkey
+371	3.74482879e-05	patas, hussar monkey, Erythrocebus patas
+372	9.8691009e-05	baboon
+373	5.19804598e-05	macaque
+374	0.000137549927	langur
+375	1.02403901e-05	colobus, colobus monkey
+376	8.57025443e-05	proboscis monkey, Nasalis larvatus
+377	2.90776507e-06	marmoset
+378	2.15054843e-05	capuchin, ringtail, Cebus capucinus
+379	4.30908149e-05	howler monkey, howler
+380	1.10721303e-05	titi, titi monkey
+381	0.000340468017	spider monkey, Ateles geoffroyi
+382	1.83914472e-05	squirrel monkey, Saimiri sciureus
+383	7.4790114e-05	Madagascar cat, ring-tailed lemur, Lemur catta
+384	0.000265092356	indri, indris, Indri indri, Indri brevicaudatus
+385	0.00021303205	Indian elephant, Elephas maximus
+386	0.000119983568	African elephant, Loxodonta africana
+387	2.04940875e-06	lesser panda, red panda, panda, bear cat, cat bear, Ailurus fulgens
+388	7.25943164e-06	giant panda, panda, panda bear, coon bear, Ailuropoda melanoleuca
+389	2.375451e-06	barracouta, snoek
+390	3.73950547e-06	eel
+391	5.98853205e-07	coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch
+392	1.37736233e-05	rock beauty, Holocanthus tricolor
+393	1.7419974e-05	anemone fish
+394	3.92581541e-07	sturgeon
+395	7.86760065e-05	gar, garfish, garpike, billfish, Lepisosteus osseus
+396	0.0199911576	lionfish
+397	1.07261267e-05	puffer, pufferfish, blowfish, globefish
+398	1.35606979e-05	abacus
+399	0.000110508379	abaya
+400	4.09615604e-05	academic gown, academic robe, judge's robe
+401	1.50112537e-05	accordion, piano accordion, squeeze box
+402	0.000327266636	acoustic guitar
+403	6.06837921e-06	aircraft carrier, carrier, flattop, attack aircraft carrier
+404	9.78925382e-05	airliner
+405	0.000628556299	airship, dirigible
+406	0.00096923724	altar
+407	3.35623954e-05	ambulance
+408	3.46004072e-07	amphibian, amphibious vehicle
+409	0.00148451712	analog clock
+410	9.41663384e-05	apiary, bee house
+411	7.50562685e-05	apron
+412	1.50112537e-05	ashcan, trash can, garbage can, wastebin, ash bin, ash-bin, ashbin, dustbin, trash barrel, trash bin
+413	8.69002542e-06	assault rifle, assault gun
+414	2.05207034e-05	backpack, back pack, knapsack, packsack, rucksack, haversack
+415	3.65300457e-06	bakery, bakeshop, bakehouse
+416	3.05548201e-05	balance beam, beam
+417	0.00943686161	balloon
+418	2.75472485e-06	ballpoint, ballpoint pen, ballpen, Biro
+419	1.79655963e-05	Band Aid
+420	4.96116627e-05	banjo
+421	1.07261267e-05	bannister, banister, balustrade, balusters, handrail
+422	5.30983198e-06	barbell
+423	1.88306058e-05	barber chair
+424	3.56650344e-06	barbershop
+425	0.00111998862	barn
+426	3.87790715e-05	barometer
+427	8.8789966e-05	barrel, cask
+428	3.43608663e-05	barrow, garden cart, lawn cart, wheelbarrow
+429	6.41970619e-05	baseball
+430	0.00451742904	basketball
+431	1.6967507e-06	bassinet
+432	5.21933835e-05	bassoon
+433	4.19862636e-06	bathing cap, swimming cap
+434	6.2081117e-06	bath towel
+435	9.92100104e-06	bathtub, bathing tub, bath, tub
+436	1.0899128e-05	beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon
+437	0.000947093009	beacon, lighthouse, beacon light, pharos
+438	0.000267221621	beaker
+439	1.0479931e-05	bearskin, busby, shako
+440	0.000570214703	beer bottle
+441	2.28895005e-05	beer glass
+442	0.000160120035	bell cote, bell cot
+443	7.16494615e-05	bib
+444	0.000172469721	bicycle-built-for-two, tandem bicycle, tandem
+445	3.63038125e-05	bikini, two-piece
+446	0.000157032613	binder, ring-binder
+447	2.1957951e-06	binoculars, field glasses, opera glasses
+448	0.00827854685	birdhouse
+449	1.35606979e-05	boathouse
+450	9.98088652e-08	bobsled, bobsleigh, bob
+451	3.54521108e-05	bolo tie, bolo, bola tie, bola
+452	5.34975516e-06	bonnet, poke bonnet
+453	7.25943164e-06	bookcase
+454	5.56933492e-06	bookshop, bookstore, bookstall
+455	5.07827535e-05	bottlecap
+456	0.000687749649	bow
+457	3.17791419e-05	bow tie, bow-tie, bowtie
+458	2.63495403e-05	brass, memorial tablet, plaque
+459	1.26424566e-05	brassiere, bra, bandeau
+460	5.69575923e-06	breakwater, groin, groyne, mole, bulwark, seawall, jetty
+461	7.92615465e-05	breastplate, aegis, egis
+462	6.62198581e-05	broom
+463	0.000104599691	bucket, pail
+464	8.09782614e-06	buckle
+465	1.04000837e-05	bulletproof vest
+466	1.39732413e-06	bullet train, bullet
+467	9.56035874e-05	butcher shop, meat market
+468	2.06803979e-05	cab, hack, taxi, taxicab
+469	0.000428619212	caldron, cauldron
+470	0.000207283054	candle, taper, wax light
+471	5.84480731e-05	cannon
+472	0.000140211501	canoe
+473	3.14730619e-06	can opener, tin opener
+474	5.07029063e-06	cardigan
+475	5.53606515e-05	car mirror
+476	0.0105066001	carousel, carrousel, merry-go-round, roundabout, whirligig
+477	6.87350393e-06	carpenter's kit, tool kit
+478	4.21060358e-05	carton
+479	9.8691009e-05	car wheel
+480	8.16436568e-06	cash machine, cash dispenser, automated teller machine, automatic teller machine, automated teller, automatic teller, ATM
+481	9.10256858e-06	cassette
+482	5.72237525e-07	cassette player
+483	0.00388716953	castle
+484	1.41063201e-05	catamaran
+485	4.87732677e-06	CD player
+486	7.27673178e-05	cello, violoncello
+487	1.89769926e-05	cellular telephone, cellular phone, cellphone, cell, mobile phone
+488	0.000387098728	chain
+489	0.000163952704	chainlink fence
+490	4.42885212e-05	chain mail, ring mail, mail, chain armor, chain armour, ring armor, ring armour
+491	0.000240392983	chain saw, chainsaw
+492	1.77659786e-06	chest
+493	7.20620028e-06	chiffonier, commode
+494	0.00132013857	chime, bell, gong
+495	3.79007543e-05	china cabinet, china closet
+496	3.40947081e-05	Christmas stocking
+497	0.00338466512	church, church building
+498	1.3880087e-05	cinema, movie theater, movie theatre, movie house, picture palace
+499	1.33544263e-05	cleaver, meat cleaver, chopper
+500	0.000113595801	cliff dwelling
+501	0.000208028301	cloak
+502	5.45621788e-07	clog, geta, patten, sabot
+503	7.25943164e-06	cocktail shaker
+504	6.10031784e-05	coffee mug
+505	3.59311935e-06	coffeepot
+506	0.000404132763	coil, spiral, volute, whorl, helix
+507	1.88306058e-05	combination lock
+508	1.41063201e-05	computer keyboard, keypad
+509	1.52507946e-05	confectionery, confectionary, candy store
+510	2.51385263e-05	container ship, containership, container vessel
+511	4.33835885e-06	convertible
+512	0.000265092356	corkscrew, bottle screw
+513	2.05207034e-05	cornet, horn, trumpet, trump
+514	0.000206431359	cowboy boot
+515	0.000640905986	cowboy hat, ten-gallon hat
+516	3.67962025e-06	cradle
+517	0.111634329	crane
+518	3.30566982e-05	crash helmet
+519	1.06462794e-05	crate
+520	9.17576199e-06	crib, cot
+521	1.7899057e-06	Crock Pot
+522	2.76004794e-05	croquet ball
+523	2.2543496e-05	crutch
+524	0.000918135105	cuirass
+525	6.9267353e-06	dam, dike, dyke
+526	0.000130203989	desk
+527	0.000232088889	desktop computer
+528	1.52507946e-05	dial telephone, dial phone
+529	8.31740579e-07	diaper, nappy, napkin
+530	0.000113595801	digital clock
+531	2.24902647e-06	digital watch
+532	8.27748227e-05	dining table, board
+533	3.77410615e-05	dishrag, dishcloth
+534	3.14730619e-06	dishwasher, dish washer, dishwashing machine
+535	0.000106675718	disk brake, disc brake
+536	2.0627167e-06	dock, dockage, docking facility
+537	3.71555143e-05	dogsled, dog sled, dog sleigh
+538	0.000271267199	dome
+539	1.02403901e-05	doormat, welcome mat
+540	0.000797619228	drilling platform, offshore rig
+541	0.000158310169	drum, membranophone, tympan
+542	3.81935279e-05	drumstick
+543	1.92298421e-06	dumbbell
+544	7.97140183e-06	Dutch oven
+545	5.66382041e-05	electric fan, blower
+546	0.000116683223	electric guitar
+547	2.26898828e-06	electric locomotive
+548	3.20186846e-05	entertainment center
+549	0.000353882322	envelope
+550	6.06837921e-06	espresso maker
+551	2.62830008e-06	face powder
+552	5.1794148e-05	feather boa, boa
+553	1.43192456e-05	file, file cabinet, filing cabinet
+554	4.19463395e-05	fireboat
+555	4.97979709e-05	fire engine, fire truck
+556	5.69043623e-05	fire screen, fireguard
+557	0.00144448713	flagpole, flagstaff
+558	0.000282126392	flute, transverse flute
+559	8.16436568e-06	folding chair
+560	5.92199285e-06	football helmet
+561	8.96283655e-06	forklift
+562	0.00186182128	fountain
+563	3.32696231e-06	fountain pen
+564	1.45454787e-05	four-poster
+565	3.02753574e-06	freight car
+566	7.85163138e-06	French horn, horn
+567	8.35732953e-06	frying pan, frypan, skillet
+568	0.000223997718	fur coat
+569	7.25943164e-06	garbage truck, dustcart
+570	1.87640671e-06	gasmask, respirator, gas helmet
+571	2.93837311e-05	gas pump, gasoline pump, petrol pump, island dispenser
+572	0.000332376832	goblet
+573	3.00092006e-06	go-kart
+574	6.41970619e-05	golf ball
+575	7.02122124e-05	golfcart, golf cart
+576	1.47850205e-05	gondola
+577	0.000251039251	gong, tam-tam
+578	0.000225062337	gown
+579	1.1690945e-05	grand piano, grand
+580	0.000797619228	greenhouse, nursery, glasshouse
+581	3.40015549e-06	grille, radiator grille
+582	2.69750108e-05	grocery store, grocery, food market, market
+583	7.83566138e-05	guillotine
+584	7.1915616e-05	hair slide
+585	1.16044448e-05	hair spray
+586	2.38077428e-05	half track
+587	1.71005865e-06	hammer
+588	2.32488128e-05	hamper
+589	2.1957951e-06	hand blower, blow dryer, blow drier, hair dryer, hair drier
+590	5.52275742e-06	hand-held computer, hand-held microcomputer
+591	8.29078999e-06	handkerchief, hankie, hanky, hankey
+592	6.86152707e-05	hard disc, hard disk, fixed disk
+593	6.9267353e-06	harmonica, mouth organ, harp, mouth harp
+594	0.00173491763	harp
+595	0.000204834418	harvester, reaper
+596	1.3041692e-05	hatchet
+597	6.56076963e-06	holster
+598	6.05240966e-05	home theater, home theatre
+599	0.00705209514	honeycomb
+600	0.00224168063	hook, claw
+601	7.77710666e-05	hoopskirt, crinoline
+602	4.37828239e-05	horizontal bar, high bar
+603	7.62273557e-05	horse cart, horse-cart
+604	0.00016075882	hourglass
+605	4.67903956e-05	iPod
+606	1.72735872e-05	iron, smoothing iron
+607	0.000962423626	jack-o'-lantern
+608	8.62348588e-06	jean, blue jean, denim
+609	7.1915616e-05	jeep, landrover
+610	5.49348006e-05	jersey, T-shirt, tee shirt
+611	0.000445866172	jigsaw puzzle
+612	9.4685347e-06	jinrikisha, ricksha, rickshaw
+613	1.54903355e-05	joystick
+614	4.37828239e-05	kimono
+615	1.7899057e-06	knee pad
+616	0.00116512878	knot
+617	3.10339055e-05	lab coat, laboratory coat
+618	1.68743518e-05	ladle
+619	0.0120192235	lampshade, lamp shade
+620	3.35623954e-05	laptop, laptop computer
+621	1.32479636e-05	lawn mower, mower
+622	2.38077428e-05	lens cap, lens cover
+623	5.73302132e-05	letter opener, paper knife, paperknife
+624	1.24494927e-05	library
+625	0.000257852895	lifeboat
+626	8.09782614e-06	lighter, light, igniter, ignitor
+627	0.000119025404	limousine, limo
+628	5.01972063e-05	liner, ocean liner
+629	5.15013744e-06	lipstick, lip rouge
+630	3.6596586e-07	Loafer
+631	7.60543571e-06	lotion
+632	1.197041e-05	loudspeaker, speaker, speaker unit, loudspeaker system, speaker system
+633	4.16269504e-05	loupe, jeweler's loupe
+634	4.69767074e-05	lumbermill, sawmill
+635	2.38077428e-05	magnetic compass
+636	0.000347068708	mailbag, postbag
+637	0.000272331818	mailbox, letter box
+638	1.215672e-05	maillot
+639	5.74233673e-06	maillot, tank suit
+640	7.68661339e-05	manhole cover
+641	0.000375174888	maraca
+642	5.74233673e-06	marimba, xylophone
+643	0.00151943695	mask
+644	0.000373897317	matchstick
+645	0.0231663045	maypole
+646	8.53831589e-05	maze, labyrinth
+647	1.01139653e-06	measuring cup
+648	3.4893179e-05	medicine chest, medicine cabinet
+649	0.000900249346	megalith, megalithic structure
+650	0.000338977523	microphone, mike
+651	3.17791419e-05	microwave, microwave oven
+652	3.84862979e-05	military uniform
+653	5.93530058e-05	milk can
+654	4.73493274e-05	minibus
+655	1.57298782e-05	miniskirt, mini
+656	1.68743518e-05	minivan
+657	5.28055461e-05	missile
+658	6.87350393e-06	mitten
+659	4.79747951e-06	mixing bowl
+660	1.50112537e-05	mobile home, manufactured home
+661	2.34351228e-05	Model T
+662	2.04940875e-06	modem
+663	0.000791231461	monastery
+664	0.000505059492	monitor
+665	1.15112898e-05	moped
+666	2.51385263e-05	mortar
+667	5.69043623e-05	mortarboard
+668	4.80945673e-05	mosque
+669	4.5779002e-06	mosquito net
+670	6.71380985e-06	motor scooter, scooter
+671	0.000474398199	mountain bike, all-terrain bike, off-roader
+672	0.00017183095	mountain tent
+673	3.14730619e-06	mouse, computer mouse
+674	1.09789755e-06	mousetrap
+675	3.7261978e-07	moving van
+676	0.000295753649	muzzle
+677	8.34136008e-05	nail
+678	6.40772942e-06	neck brace
+679	0.000324711524	necklace
+680	6.60734713e-06	nipple
+681	3.54521108e-05	notebook, notebook computer
+682	0.000779307622	obelisk
+683	0.000505059492	oboe, hautboy, hautbois
+684	8.60751679e-05	ocarina, sweet potato
+685	2.57373795e-05	odometer, hodometer, mileometer, milometer
+686	4.79082587e-07	oil filter
+687	5.56933492e-06	organ, pipe organ
+688	9.82651545e-05	oscilloscope, scope, cathode-ray oscilloscope, CRO
+689	6.07902548e-05	overskirt
+690	0.000185032332	oxcart
+691	1.3460889e-05	oxygen mask
+692	6.67521672e-05	packet
+693	3.20186846e-05	paddle, boat paddle
+694	2.5338144e-05	paddlewheel, paddle wheel
+695	4.96116627e-05	padlock
+696	2.26898828e-06	paintbrush
+697	6.37179837e-05	pajama, pyjama, pj's, jammies
+698	0.00521241827	palace
+699	9.3793722e-05	panpipe, pandean pipe, syrinx
+700	6.1961342e-05	paper towel
+701	0.0523285903	parachute, chute
+702	0.000119451252	parallel bars, bars
+703	1.75530531e-05	park bench
+704	4.99044336e-06	parking meter
+705	2.32221964e-06	passenger car, coach, carriage
+706	0.000113595801	patio, terrace
+707	7.0930837e-06	pay-phone, pay-station
+708	0.000108379121	pedestal, plinth, footstall
+709	2.95434256e-06	pencil box, pencil case
+710	3.91916137e-06	pencil sharpener
+711	0.000184287099	perfume, essence
+712	4.82808755e-05	Petri dish
+713	3.37353981e-06	photocopier
+714	7.8995392e-05	pick, plectrum, plectron
+715	2.43666709e-05	pickelhaube
+716	0.00083594583	picket fence, paling
+717	1.00806956e-05	pickup, pickup truck
+718	4.0189705e-05	pier
+719	6.29727438e-05	piggy bank, penny bank
+720	2.05207034e-05	pill bottle
+721	1.714051e-05	pillow
+722	8.77785715e-05	ping-pong ball
+723	0.000322156411	pinwheel
+724	0.0015492466	pirate, pirate ship
+725	0.000111785936	pitcher, ewer
+726	6.35449805e-06	plane, carpenter's plane, woodworking plane
+727	3.63038125e-05	planetarium
+728	0.000236773252	plastic bag
+729	1.36405458e-06	plate rack
+730	0.00425169803	plow, plough
+731	0.000171192165	plunger, plumber's helper
+732	5.05698267e-07	Polaroid camera, Polaroid Land camera
+733	0.0051817568	pole
+734	7.0930837e-06	police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria
+735	0.00027786789	poncho
+736	4.19463395e-05	pool table, billiard table, snooker table
+737	0.000255936553	pop bottle, soda bottle
+738	0.000556587474	pot, flowerpot
+739	9.03602995e-06	potter's wheel
+740	2.06803979e-05	power drill
+741	1.81119831e-05	prayer rug, prayer mat
+742	5.26990834e-06	printer
+743	8.896297e-06	prison, prison house
+744	4.58854629e-05	projectile, missile
+745	1.36405458e-06	projector
+746	1.1877255e-05	puck, hockey puck
+747	0.000218887508	punching bag, punch bag, punching ball, punchball
+748	9.64020583e-05	purse
+749	0.000100607336	quill, quill pen
+750	3.30034663e-06	quilt, comforter, comfort, puff
+751	1.86842208e-05	racer, race car, racing car
+752	2.82658712e-05	racket, racquet
+753	4.52466878e-07	radiator
+754	4.55394584e-05	radio, wireless
+755	0.00724969013	radio telescope, radio reflector
+756	3.04749733e-06	rain barrel
+757	7.92615465e-05	recreational vehicle, RV, R.V.
+758	2.41803609e-05	reel
+759	1.22565289e-05	reflex camera
+760	5.91400822e-05	refrigerator, icebox
+761	0.000114021648	remote control, remote
+762	5.15812244e-05	restaurant, eating house, eating place, eatery
+763	5.83549172e-06	revolver, six-gun, six-shooter
+764	3.32962372e-05	rifle
+765	8.62348588e-06	rocking chair, rocker
+766	1.08126269e-05	rotisserie
+767	7.56418158e-05	rubber eraser, rubber, pencil eraser
+768	9.0919224e-05	rugby ball
+769	0.000430322601	rule, ruler
+770	2.30225783e-06	running shoe
+771	2.35548919e-06	safe
+772	2.69750108e-05	safety pin
+773	9.67746819e-05	saltshaker, salt shaker
+774	1.03202374e-05	sandal
+775	0.0012213412	sarong
+776	0.000611522293	sax, saxophone
+777	5.40564833e-05	scabbard
+778	7.80372284e-05	scale, weighing machine
+779	0.000292346842	school bus
+780	6.54746182e-05	schooner
+781	4.79082555e-05	scoreboard
+782	6.64860127e-05	screen, CRT screen
+783	1.70074309e-05	screw
+784	5.92199285e-06	screwdriver
+785	6.56076963e-06	seat belt, seatbelt
+786	0.000105025545	sewing machine
+787	0.000213777283	shield, buckler
+788	2.63495403e-05	shoe shop, shoe-shop, shoe store
+789	1.54903355e-05	shoji
+790	5.19006107e-06	shopping basket
+791	2.32488128e-05	shopping cart
+792	1.05597783e-05	shovel
+793	1.11120539e-06	shower cap
+794	3.63038125e-05	shower curtain
+795	0.000128713509	ski
+796	1.37736233e-05	ski mask
+797	3.65300457e-06	sleeping bag
+798	9.18241597e-07	slide rule, slipstick
+799	5.4269407e-05	sliding door
+800	4.19463395e-05	slot, one-armed bandit
+801	7.0930837e-06	snorkel
+802	1.0479931e-05	snowmobile
+803	1.12451326e-05	snowplow, snowplough
+804	3.71555143e-05	soap dispenser
+805	6.99460579e-05	soccer ball
+806	3.42677117e-06	sock
+807	0.000190887789	solar dish, solar collector, solar furnace
+808	0.000418611686	sombrero
+809	2.80130212e-06	soup bowl
+810	1.00008483e-05	space bar
+811	6.35449805e-06	space heater
+812	0.0017221421	space shuttle
+813	3.51859526e-05	spatula
+814	2.35548919e-06	speedboat
+815	0.00431983406	spider web, spider's web
+816	0.000107953274	spindle
+817	2.76004794e-05	sports car, sport car
+818	0.000158948955	spotlight, spot
+819	0.000237624947	stage
+820	3.90984605e-05	steam locomotive
+821	2.51385263e-05	steel arch bridge
+822	1.06462794e-05	steel drum
+823	3.32696231e-06	stethoscope
+824	0.000106249863	stole
+825	0.000679658493	stone wall
+826	5.52275742e-06	stopwatch, stop watch
+827	3.35623954e-05	stove
+828	6.00982457e-05	strainer
+829	1.33544263e-05	streetcar, tram, tramcar, trolley, trolley car
+830	3.13000601e-05	stretcher
+831	1.77659786e-06	studio couch, day bed
+832	0.00195891527	stupa, tope
+833	5.92199285e-06	submarine, pigboat, sub, U-boat
+834	5.11021426e-06	suit, suit of clothes
+835	0.000806987984	sundial
+836	2.28895005e-05	sunglass
+837	0.000254871935	sunglasses, dark glasses, shades
+838	1.92298421e-06	sunscreen, sunblock, sun blocker
+839	0.000151603017	suspension bridge
+840	1.98952348e-05	swab, swob, mop
+841	1.25426477e-05	sweatshirt
+842	1.36671606e-05	swimming trunks, bathing trunks
+843	0.00604368001	swing
+844	8.53831589e-05	switch, electric switch, electrical switch
+845	8.30942081e-05	syringe
+846	0.00248015719	table lamp
+847	5.43625629e-06	tank, army tank, armored combat vehicle, armoured combat vehicle
+848	4.40489794e-06	tape player
+849	1.52507946e-05	teapot
+850	0.000169169376	teddy, teddy bear
+851	0.000703931961	television, television system
+852	2.51385263e-05	tennis ball
+853	0.000243161019	thatch, thatched roof
+854	2.9623272e-05	theater curtain, theatre curtain
+855	3.83266051e-05	thimble
+856	0.000545941177	thresher, thrasher, threshing machine
+857	0.000559142558	throne
+858	5.11021426e-06	tile roof
+859	2.16784865e-05	toaster
+860	7.7917457e-06	tobacco shop, tobacconist shop, tobacconist
+861	3.61973503e-06	toilet seat
+862	0.000173853739	torch
+863	0.00365891331	totem pole
+864	0.000345791137	tow truck, tow car, wrecker
+865	0.000152241788	toyshop
+866	0.00116512878	tractor
+867	2.30758105e-05	trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi
+868	3.30566982e-05	tray
+869	8.8789966e-05	trench coat
+870	0.00023570862	tricycle, trike, velocipede
+871	2.56841486e-06	trimaran
+872	0.00132524886	tripod
+873	5.03835181e-05	triumphal arch
+874	5.4269407e-05	trolleybus, trolley coach, trackless trolley
+875	8.03794046e-06	trombone
+876	2.34351228e-05	tub, vat
+877	4.29843521e-06	turnstile
+878	9.39534129e-06	typewriter keyboard
+879	0.00163015828	umbrella
+880	0.000232088889	unicycle, monocycle
+881	2.44864418e-06	upright, upright piano
+882	5.38967868e-07	vacuum, vacuum cleaner
+883	0.00213095918	vase
+884	0.000177260546	vault
+885	0.000279997155	velvet
+886	0.000140211501	vending machine
+887	1.3460889e-05	vestment
+888	2.9623272e-05	viaduct
+889	0.00013861456	violin, fiddle
+890	0.000194720444	volleyball
+891	1.64351934e-06	waffle iron
+892	0.00422103656	wall clock
+893	3.43608663e-05	wallet, billfold, notecase, pocketbook
+894	3.85262229e-06	wardrobe, closet, press
+895	0.000145854021	warplane, military plane
+896	1.68743518e-05	washbasin, handbasin, washbowl, lavabo, wash-hand basin
+897	3.56650344e-06	washer, automatic washer, washing machine
+898	6.10031784e-05	water bottle
+899	1.02403901e-05	water jug
+900	1.88306058e-05	water tower
+901	7.38851813e-05	whiskey jug
+902	2.39940509e-05	whistle
+903	2.59369972e-05	wig
+904	0.00070095103	window screen
+905	1.14181348e-05	window shade
+906	3.97904705e-06	Windsor tie
+907	0.000307464536	wine bottle
+908	0.000502930256	wing
+909	8.16436568e-06	wok
+910	0.00073203817	wooden spoon
+911	6.75506453e-05	wool, woolen, woollen
+912	0.00134654145	worm fence, snake fence, snake-rail fence, Virginia fence
+913	0.000479934271	wreck
+914	9.8691009e-05	yawl
+915	0.000179389812	yurt
+916	0.000543811941	web site, website, internet site, site
+917	0.00242394488	comic book
+918	7.80372284e-05	crossword puzzle, crossword
+919	0.00548155606	street sign
+920	0.00140530884	traffic light, traffic signal, stoplight
+921	0.000351114286	book jacket, dust cover, dust jacket, dust wrapper
+922	2.59369972e-05	menu
+923	5.40564833e-05	plate
+924	1.83914472e-05	guacamole
+925	2.73875539e-05	consomme
+926	1.54371048e-06	hot pot, hotpot
+927	5.98853205e-07	trifle
+928	1.2063565e-05	ice cream, icecream
+929	2.61499226e-05	ice lolly, lolly, lollipop, popsicle
+930	1.47850205e-05	French loaf
+931	4.75356355e-05	bagel, beigel
+932	0.000127223044	pretzel
+933	9.10256858e-06	cheeseburger
+934	3.67962025e-06	hotdog, hot dog, red hot
+935	1.19770641e-06	mashed potato
+936	2.00416198e-05	head cabbage
+937	7.24479323e-05	broccoli
+938	7.92615465e-05	cauliflower
+939	2.21575692e-06	zucchini, courgette
+940	1.1690945e-05	spaghetti squash
+941	2.08400925e-05	acorn squash
+942	9.12386095e-05	butternut squash
+943	1.10721303e-05	cucumber, cuke
+944	0.000140211501	artichoke, globe artichoke
+945	1.95758457e-05	bell pepper
+946	0.00159864523	cardoon
+947	0.00265560788	mushroom
+948	2.39940509e-05	Granny Smith
+949	2.87183375e-05	strawberry
+950	0.000932614086	orange
+951	1.47850205e-05	lemon
+952	1.05597783e-05	fig
+953	6.64860127e-05	pineapple, ananas
+954	0.0026879725	banana
+955	1.31481547e-05	jackfruit, jak, jack
+956	3.4893179e-05	custard apple
+957	0.00123070984	pomegranate
+958	0.000631111441	hay
+959	7.38851813e-05	carbonara
+960	0.000111360081	chocolate sauce, chocolate syrup
+961	4.23189613e-06	dough
+962	5.12352187e-07	meat loaf, meatloaf
+963	4.01231637e-06	pizza, pizza pie
+964	1.09856292e-05	potpie
+965	1.93629194e-06	burrito
+966	0.000723521109	red wine
+967	4.27714258e-05	espresso
+968	9.67746819e-05	cup
+969	2.71879362e-05	eggnog
+970	0.00261472608	alp
+971	0.00125455752	bubble
+972	0.0142268362	cliff, drop, drop-off
+973	0.00144448713	coral reef
+974	0.000531462254	geyser
+975	0.0014904791	lakeside, lakeshore
+976	0.000399448385	promontory, headland, head, foreland
+977	0.00106036942	sandbar, sand bar
+978	0.00606752746	seashore, coast, seacoast, sea-coast
+979	0.00065368152	valley, vale
+980	0.00507955253	volcano
+981	2.32488128e-05	ballplayer, baseball player
+982	2.32488128e-05	groom, bridegroom
+983	0.000104227074	scuba diver
+984	0.000984567916	rapeseed
+985	0.000779307622	daisy
+986	0.000527203723	yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum
+987	0.000495264889	corn
+988	0.000228469158	acorn
+989	0.000379646313	hip, rose hip, rosehip
+990	0.000461622665	buckeye, horse chestnut, conker
+991	0.000559142558	coral fungus
+992	0.000200895287	agaric
+993	0.000746517093	gyromitra
+994	0.0154532874	stinkhorn, carrion fungus
+995	0.00131502841	earthstar
+996	0.000254871935	hen-of-the-woods, hen of the woods, Polyporus frondosus, Grifola frondosa
+997	9.92100104e-06	bolete
+998	0.00442203833	ear, spike, capitulum
+999	1.01605428e-05	toilet tissue, toilet paper, bathroom tissue

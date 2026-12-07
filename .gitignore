@@ -13,3 +13,6 @@
 !.vscode/extensions.json
 !.vscode/.code-snippets
 !.code-workspace
+
+# Excluding model files to not slow down cloning operations
+/models/
