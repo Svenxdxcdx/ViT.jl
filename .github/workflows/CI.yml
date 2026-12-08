@@ -3,8 +3,11 @@ on:
   push:
     branches:
       - master
-    tags: ['*']
+      - develop
   pull_request:
+    branches:
+      - master
+      - develop
   workflow_dispatch:
 concurrency:
   # Skip intermediate builds: always.
