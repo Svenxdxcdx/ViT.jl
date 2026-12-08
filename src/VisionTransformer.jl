@@ -1,8 +1,11 @@
 module VisionTransformer
 
-include("structs.jl")
+using LinearAlgebra
+using Images
+using JpegTurbo
 
-export ViTHyperparams, n_enc_head_dim, n_img_size, n_patch_size, n_img_embd,
-    ViTBlock, ClassifierHead, ViTImageEncoder, ViTModel, ViTImage, ViTParams
+include("preprocessing.jl")
+
+export preprocess_image
 
 end

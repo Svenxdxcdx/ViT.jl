@@ -1,6 +1,6 @@
 name = "VisionTransformer"
 uuid = "c2f98a0d-ddb1-4161-89fb-cf3c25e37849"
-authors = ["Sven Hoferichter <s.hoferichter@campus.tu-berlin.de>", "Author 2 <email>", "Author 3 <email>", "Author 4 <email>"]
+authors = ["Sven Hoferichter <s.hoferichter@campus.tu-berlin.de>", "Johann Kleindopf <kleindopf@campus.tu-berlin.de>", "Author 3 <email>", "Author 4 <email>"]
 version = "1.0.0-DEV"
 
 [compat]
