@@ -4,3 +4,6 @@ Images = "916415d5-f1e6-5110-898d-aaa5f9f070e0"
 JpegTurbo = "b835a17e-a41a-41e7-81f0-2f016b05efe0"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 VisionTransformer = "c2f98a0d-ddb1-4161-89fb-cf3c25e37849"
+
+[compat]
+Documenter = "1.20.0"
