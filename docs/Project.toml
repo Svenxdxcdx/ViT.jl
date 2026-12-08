@@ -2,3 +2,5 @@
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 VisionTransformer = "c2f98a0d-ddb1-4161-89fb-cf3c25e37849"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Images = "<UUID>"
+JpegTurbo = "<UUID>"
