@@ -10,11 +10,11 @@ Base.@kwdef defines default values that can still be overridden later. The defau
     config = ViTHyperparams(hidden_size=512)
 """
 Base.@kwdef struct ViTHyperparams
-    hidden_size::Int32 = 768
+    hidden_size::Int32 = 192
     num_hidden_layers::Int32 = 12
-    num_attention_heads::Int32 = 12
+    num_attention_heads::Int32 = 3
     num_classes::Int32 = 1000
-    patch_size::Int32 = 8
+    patch_size::Int32 = 16
     img_size::Int32 = 224
     ftype::Int32 = 1
     eps::Float32 = 1f-6
@@ -97,10 +97,10 @@ struct ViTImageEncoder{T<:AbstractFloat}
 end
 
 
-struct ViTModel
+struct ViTModel{T<:AbstractFloat}
     hparams::ViTHyperparams
-    enc_img::ViTImageEncoder
-    classifier::ClassifierHead
+    enc_img::ViTImageEncoder{T}
+    classifier::ClassifierHead{T}
     tensors::Dict{String, Array}
 end
 
