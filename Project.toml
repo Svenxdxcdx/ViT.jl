@@ -3,5 +3,13 @@ uuid = "c2f98a0d-ddb1-4161-89fb-cf3c25e37849"
 authors = ["Sven Hoferichter <s.hoferichter@campus.tu-berlin.de>", "Johann Kleindopf <kleindopf@campus.tu-berlin.de>", "Author 3 <email>", "Author 4 <email>"]
 version = "1.0.0-DEV"
 
+[deps]
+Images = "916415d5-f1e6-5110-898d-aaa5f9f070e0"
+JpegTurbo = "b835a17e-a41a-41e7-81f0-2f016b05efe0"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+
 [compat]
+Images = "0.26.2"
+JpegTurbo = "0.1.6"
+LinearAlgebra = "1.11.0"
 julia = "1.11"
