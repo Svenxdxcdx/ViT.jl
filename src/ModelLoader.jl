@@ -27,11 +27,11 @@ end
 function read_labels(io::IO)
     num_labels = read(io, Int32) # bytes 32-35
     labels = Dict{Int, String}()
-    for i in 1:num_labels
-        key = read(io, Int32) #
-        value_length = read(io, Int32)
-        name = String(read(io, value_length))
-        labels[Int(key)] = name
+    for _ in 1:num_labels
+        key = read(io, Int32)                   # class index
+        value_length = read(io, Int32)          # length of the class name in bytes
+        name = String(read(io, value_length))   # class name example: goldfish, Carassius auratus
+        labels[Int(key)] = name                 # store name in dict: class index -> class name
     end
     return labels
 end
