@@ -29,9 +29,9 @@ function conv2d_sk_p0_loop(kernel::AbstractArray{<:Real,4}, inp::AbstractArray{F
     kw, kh, c_in, c_out = size(kernel)
     w, h, c_img, n_batch = size(inp)
 
-    c_img == c_in || error("Channel count is not same for inp and kernel")
-    n_batch == 1 || error("Batch size greater than 1 not supported")
-    w % kw == 0 && h % kh == 0 || error("The width or height of inp is not divisible without rest through kw/kh") 
+    c_img == c_in || throw(DimensionMismatch("Channel count is not same for inp and kernel"))
+    n_batch == 1 || throw(ArgumentError("Batch size greater than 1 not supported"))
+    w % kw == 0 && h % kh == 0 || throw(DimensionMismatch("The width or height of inp is not divisible without rest through kw/kh"))
 
     ow = w ÷ kw
     oh = h ÷ kh
@@ -72,6 +72,9 @@ function patch_embed(model::ViTModel, img::ViTImage)
     hparams = model.hparams
     enc = model.enc_img
 
+    hidden_size = hparams.hidden_size
+    n_img_embd = hparams.n_img_embd
+
     img_size = n_img_size(hparams)
 
     img.nx == img_size && img.ny == img_size || throw(ArgumentError("Image size does not match expected size"))
@@ -80,5 +83,16 @@ function patch_embed(model::ViTModel, img::ViTImage)
     cur = conv2d_sk_p0_loop(enc.proj_w, data)
 
     add_bias!(cur,enc.proj_b)
-    error("not implemented yet")
+
+    cur = permutedims(cur, (3,1,2,4))
+    size(cur) == (hidden_size, n_img_embd, n_img_embd, 1) || throw(DimensionMismatch("unexpected permuted output size"))
+    cur = reshape(cur, hidden_size, n_img_embd * n_img_embd, 1, 1)
+
+    cls = reshape(enc.cls_token,hidden_size,1,1,1)
+    cur = cat(cls, cur;dims=2)
+
+    size(enc.pe) == size(cur) || throw(DimensionMismatch("Positional embedding dimensions do not match patch embeddings"))
+    cur .+= enc.pe
+    
+    return cur
 end
