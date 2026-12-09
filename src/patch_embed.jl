@@ -51,6 +51,18 @@ function conv2d_sk_p0_loop(kernel::AbstractArray{<:Real,4}, inp::AbstractArray{F
 end
 
 """
+    add_bias(out::AbstractArray{Float32,4}, bias::AbstractArray{<:Real,3})
+
+out: (w, h, c, 1), bias: (1, 1, c)
+"""
+function add_bias!(out::AbstractArray{Float32,4}, bias::AbstractArray{<:Real,3})
+    size(bias) == (1,1,size(out,3)) || throw(DimensionMismatch("expected bias of size (1, 1, $(size(out,3))), got $(size(bias))"))
+
+    out .+= bias
+    return out
+end
+
+"""
     patch_embed(model::ViTModel, img::ViTImage)
 
 Embeds an image into patches for the Vision Transformer.
@@ -66,5 +78,7 @@ function patch_embed(model::ViTModel, img::ViTImage)
 
     data = image_to_input_loop(img)
     cur = conv2d_sk_p0_loop(enc.proj_w, data)
+
+    add_bias!(cur,enc.proj_b)
     error("not implemented yet")
 end

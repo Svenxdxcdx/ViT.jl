@@ -1,4 +1,4 @@
-using VisionTransformer: image_to_input_loop, conv2d_sk_p0_loop
+using VisionTransformer: image_to_input_loop, conv2d_sk_p0_loop,add_bias!
 @testset "image_to_input_loop" begin
     img = ViTImage{Float32}(2,2,Float32.(1:12))
     A = image_to_input_loop(img)
@@ -73,5 +73,31 @@ end
         @test_throws ErrorException conv2d_sk_p0_loop(w,ones(Float32,4,4,1,1))# channels differ
         @test_throws ErrorException conv2d_sk_p0_loop(w,ones(Float32,4,4,3,2))# batch of 2
         @test_throws ErrorException conv2d_sk_p0_loop(w,ones(Float32,5,5,3,1))# not divisible
+    end
+
+    @testset "add_bias!" begin
+        @testset "correct inputs" begin
+            inp = reshape(Float32.(1:8),2,2,2,1)
+            b = zeros(Float32,1,1,2)
+	        b[1,1,1] = 10
+	        b[1,1,2] = 20
+            add_bias!(inp,b)
+            @test inp[1,1,1,1] == 11
+            @test inp[2,1,1,1] == 12
+            @test inp[1,2,1,1] == 13
+            @test inp[2,2,1,1] == 14
+
+            @test inp[1,1,2,1] == 25
+            @test inp[2,1,2,1] == 26
+            @test inp[1,2,2,1] == 27
+            @test inp[2,2,2,1] == 28
+        end
+
+        @testset "invalid inputs" begin
+            inp = reshape(Float32.(1:8),2,2,2,1)
+            
+            @test_throws DimensionMismatch add_bias!(inp,zeros(Float32,1,1,3))
+            @test_throws DimensionMismatch add_bias!(inp,zeros(Float32,2,1,1))
+        end
     end
 end
