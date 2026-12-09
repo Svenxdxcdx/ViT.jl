@@ -19,6 +19,38 @@ function image_to_input_loop(img::ViTImage)
 end
 
 """
+    conv2d_sk_p0_loop(kernel::AbstractArray{<:Real,4}, inp::AbstractArray{<:Float32,4})
+
+Emulates result of ggml_conv_2d_sk_p0 with loops to first ensure correctness. Later will add a function without loop.
+Input shapes kernel: (kw, kh, c_in, c_out), inp: (w, h, c_in,1), output: (w ÷ kw, h ÷ kh, c_out,1)
+returns Float32
+"""
+function conv2d_sk_p0_loop(kernel::AbstractArray{<:Real,4}, inp::AbstractArray{Float32,4})
+    kw, kh, c_in, c_out = size(kernel)
+    w, h, c_img, n_batch = size(inp)
+
+    c_img == c_in || error("Channel count is not same for inp and kernel")
+    n_batch == 1 || error("Batch size greater than 1 not supported")
+    w % kw == 0 && h % kh == 0 || error("The width or height of inp is not divisible without rest through kw/kh") 
+
+    ow = w ÷ kw
+    oh = h ÷ kh
+    out = zeros(Float32, ow, oh, c_out, 1)
+
+    for f in 1:c_out, j in 1:(oh), i in 1:(ow)
+        patch_sum = Float32(0)
+
+        for c in 1:c_in, b in 1:kh, a in 1:kw
+            x = (i-1) * kw + a
+            y =  (j-1) * kh + b
+            patch_sum += kernel[a,b,c,f] * inp[x,y,c,1]
+        end
+        out[i,j,f,1] = patch_sum
+    end
+    return out
+end
+
+"""
     patch_embed(model::ViTModel, img::ViTImage)
 
 Embeds an image into patches for the Vision Transformer.
@@ -26,11 +58,13 @@ Further explanation will be added later during development
 """
 function patch_embed(model::ViTModel, img::ViTImage)
     hparams = model.hparams
+    enc = model.enc_img
 
     img_size = n_img_size(hparams)
 
     img.nx == img_size && img.ny == img_size || throw(ArgumentError("Image size does not match expected size"))
 
     data = image_to_input_loop(img)
+    cur = conv2d_sk_p0_loop(enc.proj_w, data)
     error("not implemented yet")
 end
