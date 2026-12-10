@@ -1,17 +1,49 @@
-const GGML_FILE_MAGIC = 0x67676d6c # "ggml" in ASCII, first 4 bytes of every model file
-const GGML_QNT_VERSION_FACTOR = 1000 # ftype % 1000 removes quantization version (bsp 2007 -> 7)
+"""
+Model loader for GGML files.
+File Layout:
+magic (4 bytes) | hyperparams (28 bytes) | labels (variable size) | tensors (variable size)
+"""
+const GGML_FILE_MAGIC = 0x67676d6c      # "ggml" in ASCII, first 4 bytes of every model file
+const GGML_QNT_VERSION_FACTOR = 1000    # ftype = qnt_version * 1000 + type || % 1000 removes quantization version (bsp 2007 -> 7)
 
+#= ggml_type ids used in the model files (from ggml.h)
+    GGML_TYPE_F32  = 0,
+    GGML_TYPE_F16  = 1,
+    GGML_TYPE_Q4_0 = 2,
+    GGML_TYPE_Q4_1 = 3,
+    GGML_TYPE_Q5_0 = 6,
+    GGML_TYPE_Q5_1 = 7,
+    GGML_TYPE_Q8_0 = 8,
+=#
+
+"""
+    check_magic(io::IO)
+
+Read first 4 bytes of the file and check if it matches the GGML magic number "ggml".
+Throws an error if it does not match.
+"""
 function check_magic(io::IO)
-    magic = read(io, UInt32) # first 4 bytes of the file
+    magic = read(io, UInt32)
     if magic != GGML_FILE_MAGIC
         throw(ArgumentError("Invalid GGML file"))
     end
 end
 
+"""
+
+    read_hyperparams(io::IO)
+
+Read hyperparameters from the GGML file.
+Returns:
+    - hidden_size::Int32
+    - num_hidden_layers::Int32
+    - num_attention_heads::Int32
+    - num_classes::Int32
+    - patch_size::Int32
+    - img_size::Int32
+    - ftype::Int32 (quantization type)
+"""
 function read_hyperparams(io::IO)
-    # Read hyperparameters from the file
-    # every 4 bytes
-    # bytes 4-31
     hidden_size = read(io, Int32)
     num_hidden_layers = read(io, Int32)
     num_attention_heads = read(io, Int32)
@@ -24,6 +56,14 @@ function read_hyperparams(io::IO)
             num_classes = num_classes, patch_size = patch_size, img_size = img_size, ftype = ftype)
 end
 
+"""
+
+    read_labels(io::IO)
+
+Read class labels from the GGML file.
+Returns a dictionary mapping class indices to class names.
+Example: 0 => "tench, Tinca tinca"
+"""
 function read_labels(io::IO)
     num_labels = read(io, Int32) # bytes 32-35
     labels = Dict{Int, String}()
@@ -36,31 +76,18 @@ function read_labels(io::IO)
     return labels
 end
 
-#= enum ggml_type {
-        GGML_TYPE_F32  = 0,
-        GGML_TYPE_F16  = 1,
-        GGML_TYPE_Q4_0 = 2,
-        GGML_TYPE_Q4_1 = 3,
-        // GGML_TYPE_Q4_2 = 4, support has been removed
-        // GGML_TYPE_Q4_3 (5) support has been removed
-        GGML_TYPE_Q5_0 = 6,
-        GGML_TYPE_Q5_1 = 7,
-        GGML_TYPE_Q8_0 = 8,
-        GGML_TYPE_Q8_1 = 9,
-        // k-quantizations
-        GGML_TYPE_Q2_K = 10,
-        GGML_TYPE_Q3_K = 11,
-        GGML_TYPE_Q4_K = 12,
-        GGML_TYPE_Q5_K = 13,
-        GGML_TYPE_Q6_K = 14,
-        GGML_TYPE_Q8_K = 15,
-        GGML_TYPE_I8,
-        GGML_TYPE_I16,
-        GGML_TYPE_I32,
-        GGML_TYPE_COUNT,
-    };
-=#
+"""
 
+    read_next_tensor(io::IO)
+
+Read the next tensor from the GGML file.
+Returns:
+    - name::String (tensor name)
+    - data::Array (tensor data)
+
+Only supports Float16, Float32
+Other types will throw an error and will be added later.
+"""
 function read_next_tensor(io::IO)
     n_dims = read(io, Int32)  # number of dimensions
     name_length = read(io, Int32)  # length of the tensor name in bytes
@@ -80,6 +107,12 @@ function read_next_tensor(io::IO)
     return name, data
 end
 
+"""
+
+    read_all_tensors(io::IO)
+
+Read all tensors until the end of the file.
+"""
 function read_all_tensors(io::IO)
     tensors = Dict{String, Array}()
     while !eof(io)
@@ -89,6 +122,13 @@ function read_all_tensors(io::IO)
     return tensors
 end
 
+"""
+
+    load_model(path::AbstractString)
+
+Load a GGML model from the specified file path.
+load_model(path) -> (hyperparams::ViTHyperparams, tensors::Dict{String, Array})
+"""
 function load_model(path::AbstractString)
     open(path, "r") do f
         check_magic(f)
@@ -103,6 +143,3 @@ function load_model(path::AbstractString)
         return hyperparams, tensors
     end
 end
-
-
-
