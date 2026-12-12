@@ -24,7 +24,7 @@ end
 
 function resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UInt8}
     w_in, h_in = Int(img.nx), Int(img.ny)
-    w_out, h_out = Int(target_size)
+    w_out = h_out = Int(target_size)
 
     x_scale = Float32(w_in) / Float32(w_out)
     y_scale = Float32(h_in) / Float32(h_out)
