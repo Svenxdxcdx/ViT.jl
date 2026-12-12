@@ -4,7 +4,7 @@ using Images: RGB, N0f8
 
 
 function load_image(path::AbstractString)::ViTImage{UInt8}
-    isfile(path) || throw(SystemError("Image file not found: $path"))
+    isfile(path) || throw(ArgumentError("Image file not found: $path"))
 
     img = RGB{N0f8}.(FileIO.load(path))
     ny, nx = size(img)
@@ -30,7 +30,7 @@ function resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{U
     y_scale = Float32(h_in) / Float32(h_out)
 
     data = Vector{UInt8}(undef, 3 * w_out * h_out)
-    out_idx = 0
+    idx = 0
 
     for y_out in 0:(h_out - 1)
         sy = (Float32(y_out) + 0.5f0) * y_scale - 0.5f0
@@ -59,14 +59,14 @@ function resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{U
                     w10 * Float32(img.data[idx10 + c]) +
                     w01 * Float32(img.data[idx01 + c]) +
                     w11 * Float32(img.data[idx11 + c])
-                out_data[out_idx + c] = round(UInt8, clamp(v, 0.0f0, 255.0f0))
+                data[idx + c] = round(UInt8, clamp(v, 0.0f0, 255.0f0))
             end
 
-            out_idx += 3
+            idx += 3
         end
     end
 
-    return ViTImage{UInt8}(Int32(w_out), Int32(h_out), out_data)
+    return ViTImage{UInt8}(Int32(w_out), Int32(h_out), data)
 end
 
 function cubic_interpolate(p0::Float32, p1::Float32, p2::Float32, p3::Float32, t::Float32)::Float32
@@ -140,7 +140,7 @@ function resize_bicubic(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UI
                 )
 
                 v = cubic_interpolate(r0, r1, r2, r3, dy)
-                out_data[idx + c] = round(UInt8, clamp(v, 0.0f0, 255.0f0))
+                data[idx + c] = round(UInt8, clamp(v, 0.0f0, 255.0f0))
             end
 
             idx += 3
@@ -155,10 +155,10 @@ function normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
     d = (58.395f0, 57.120f0, 57.375f0)
     out = Vector{Float32}(undef, 3 * img.nx * img.ny)
 
-    for idx in 1:3:size(img.data)
+    for idx in 1:3:length(img.data)
         out[idx] = (Float32(img.data[idx]) - m[1]) / d[1]
         out[idx+1] = (Float32(img.data[idx+1]) - m[2]) / d[2]
-        out[idx+2] = (Float32(img.data[idx+2]) - m[2]) / d[3]
+        out[idx+2] = (Float32(img.data[idx+2]) - m[3]) / d[3]
     end
 
     return ViTImage{Float32}(img.nx, img.ny, out)
