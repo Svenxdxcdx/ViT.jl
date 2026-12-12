@@ -1,12 +1,14 @@
 module VisionTransformer
 
 using LinearAlgebra
-using Images
+using Images: RGB, N0f8
 using JpegTurbo
+using FileIO
 
-include("preprocessing.jl")
+
 include("structs.jl")
+include("preprocessing.jl")
 
-export preprocess_image
+export load_image, preprocess_image
     
 end
