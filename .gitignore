@@ -14,5 +14,11 @@
 !.vscode/.code-snippets
 !.code-workspace
 
+# JetBrains
+.idea/
+
+# macOS Finder metadata
+.DS_Store
+
 # Excluding model files to not slow down cloning operations
 /models/
