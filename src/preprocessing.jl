@@ -69,6 +69,87 @@ function resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{U
     return ViTImage{UInt8}(Int32(w_out), Int32(h_out), out_data)
 end
 
+function cubic_interpolate(p0::Float32, p1::Float32, p2::Float32, p3::Float32, t::Float32)::Float32
+    return p1 + 0.5f0 * t * (
+        (p2 - p0) +
+        t * (
+            (2.0f0 * p0 - 5.0f0 * p1 + 4.0f0 * p2 - p3) +
+            t * (3.0f0 * (p1 - p2) + p3 - p0)
+        )
+    )
+end
+
+function resize_bicubic(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UInt8}
+    w_in, h_in = Int(img.nx), Int(img.ny)
+    w_out = h_out = Int(target_size)
+
+    x_scale = Float32(w_in) / Float32(w_out)
+    y_scale = Float32(h_in) / Float32(h_out)
+
+    data = Vector{UInt8}(undef, 3 * w_out * h_out)
+    idx = 0
+
+    for y_out in 0:(h_out - 1)
+        sy = Float32(y_out) * y_scale
+        y_base = floor(Int, sy)
+        dy = sy - Float32(y_base)
+
+        row0 = clamp(y_base - 1, 0, h_in - 1) * w_in
+        row1 = clamp(y_base,     0, h_in - 1) * w_in
+        row2 = clamp(y_base + 1, 0, h_in - 1) * w_in
+        row3 = clamp(y_base + 2, 0, h_in - 1) * w_in
+
+        for x_out in 0:(w_out - 1)
+            sx = Float32(x_out) * x_scale
+            x_base = floor(Int, sx)
+            dx = sx - Float32(x_base)
+
+            x0 = clamp(x_base - 1, 0, w_in - 1)
+            x1 = clamp(x_base,     0, w_in - 1)
+            x2 = clamp(x_base + 1, 0, w_in - 1)
+            x3 = clamp(x_base + 2, 0, w_in - 1)
+
+            for c in 1:3
+                r0 = cubic_interpolate(
+                    Float32(img.data[3 * (row0 + x0) + c]),
+                    Float32(img.data[3 * (row0 + x1) + c]),
+                    Float32(img.data[3 * (row0 + x2) + c]),
+                    Float32(img.data[3 * (row0 + x3) + c]),
+                    dx
+                )
+                r1 = cubic_interpolate(
+                    Float32(img.data[3 * (row1 + x0) + c]),
+                    Float32(img.data[3 * (row1 + x1) + c]),
+                    Float32(img.data[3 * (row1 + x2) + c]),
+                    Float32(img.data[3 * (row1 + x3) + c]),
+                    dx
+                )
+                r2 = cubic_interpolate(
+                    Float32(img.data[3 * (row2 + x0) + c]),
+                    Float32(img.data[3 * (row2 + x1) + c]),
+                    Float32(img.data[3 * (row2 + x2) + c]),
+                    Float32(img.data[3 * (row2 + x3) + c]),
+                    dx
+                )
+                r3 = cubic_interpolate(
+                    Float32(img.data[3 * (row3 + x0) + c]),
+                    Float32(img.data[3 * (row3 + x1) + c]),
+                    Float32(img.data[3 * (row3 + x2) + c]),
+                    Float32(img.data[3 * (row3 + x3) + c]),
+                    dx
+                )
+
+                v = cubic_interpolate(r0, r1, r2, r3, dy)
+                out_data[idx + c] = round(UInt8, clamp(v, 0.0f0, 255.0f0))
+            end
+
+            idx += 3
+        end
+    end
+
+    return ViTImage{UInt8}(Int32(w_out), Int32(h_out), data)
+end
+
 function normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
     m = (123.675f0, 116.280f0, 103.530f0)
     d = (58.395f0, 57.120f0, 57.375f0)
