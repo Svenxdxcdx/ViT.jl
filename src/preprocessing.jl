@@ -163,3 +163,17 @@ function normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
 
     return ViTImage{Float32}(img.nx, img.ny, out)
 end
+
+function preprocess_image(img::ViTImage{UInt8}, config::ViTHyperparams)::ViTImage{Float32}
+    target_size = n_img_size(config)
+
+    resized = if config.interpolation == "bicubic"
+        resize_bicubic(img, target_size)
+    elseif config.interpolation == "bilinear"
+        resize_bilinear(img, target_size)
+    else
+        throw(ArgumentError("Unsupported interpolation mode: $(config.interpolation)"))
+    end
+
+    return normalize_image(resized)
+end
