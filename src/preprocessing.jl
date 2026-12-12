@@ -22,3 +22,16 @@ function load_image(path::AbstractString)::ViTImage{UInt8}
     return ViTImage{UInt8}(Int32(nx), Int32(ny), data)
 end
 
+function normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
+    m = (123.675f0, 116.280f0, 103.530f0)
+    d = (58.395f0, 57.120f0, 57.375f0)
+    out = Vector{Float32}(undef, 3 * img.nx * img.ny)
+
+    for idx in 1:3:size(img.data)
+        out[idx] = (Float32(img.data[idx]) - m[1]) / d[1]
+        out[idx+1] = (Float32(img.data[idx+1]) - m[2]) / d[2]
+        out[idx+2] = (Float32(img.data[idx+2]) - m[2]) / d[3]
+    end
+
+    return ViTImage{Float32}(img.nx, img.ny, out)
+end
