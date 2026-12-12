@@ -65,6 +65,8 @@ function resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{U
             out_idx += 3
         end
     end
+
+    return ViTImage{UInt8}(Int32(w_out), Int32(h_out), out_data)
 end
 
 function normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
