@@ -70,9 +70,9 @@ end
 
     @testset "input checks" begin
         w = ones(Float32,2,2,3,1)
-        @test_throws ErrorException conv2d_sk_p0_loop(w,ones(Float32,4,4,1,1))# channels differ
-        @test_throws ErrorException conv2d_sk_p0_loop(w,ones(Float32,4,4,3,2))# batch of 2
-        @test_throws ErrorException conv2d_sk_p0_loop(w,ones(Float32,5,5,3,1))# not divisible
+        @test_throws DimensionMismatch conv2d_sk_p0_loop(w,ones(Float32,4,4,1,1))# channels differ
+        @test_throws ArgumentError conv2d_sk_p0_loop(w,ones(Float32,4,4,3,2))# batch of 2
+        @test_throws DimensionMismatch conv2d_sk_p0_loop(w,ones(Float32,5,5,3,1))# not divisible
     end
 
     @testset "add_bias!" begin
