@@ -1,6 +1,23 @@
 
 
+"""
+    load_image(path::AbstractString)::ViTImage{UInt8}
 
+Load an image from `path` and convert it into a `ViTImage{UInt8}` with interleaved RGB pixels
+as a flat `Vector{UInt8}` of length `3 * nx * ny` in row-major order.
+
+# Arguments
+- `path::AbstractString`: Path to the input image file.
+
+# Returns
+- `ViTImage{UInt8}`: Loaded image with width `nx`, height `ny`, and interleaved RGB byte data.
+
+# Throws
+- `ArgumentError`: If no file exists at `path`.
+
+# See also
+- [`preprocess_image`](@ref)
+"""
 function load_image(path::AbstractString)::ViTImage{UInt8}
     isfile(path) || throw(ArgumentError("Image file not found: $path"))
 
@@ -20,6 +37,20 @@ function load_image(path::AbstractString)::ViTImage{UInt8}
     return ViTImage{UInt8}(Int32(nx), Int32(ny), data)
 end
 
+"""
+    resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UInt8}
+
+Resize an RGB image to `target_size × target_size` using [bilinear interpolation][wiki-bilinear].
+
+# Arguments
+- `img::ViTImage{UInt8}`: Input RGB image with pixel values in `0:255`.
+- `target_size::Integer`: Desired output width and height in pixels (e.g., `224`).
+
+# Returns
+- `ViTImage{UInt8}`: Resized square RGB image of dimensions `target_size × target_size`.
+
+[wiki-bilinear]: https://en.wikipedia.org/wiki/Bilinear_interpolation#Application_in_image_processing
+"""
 function resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UInt8}
     w_in, h_in = Int(img.nx), Int(img.ny)
     w_out = h_out = Int(target_size)
@@ -67,6 +98,7 @@ function resize_bilinear(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{U
     return ViTImage{UInt8}(Int32(w_out), Int32(h_out), data)
 end
 
+
 function cubic_interpolate(p0::Float32, p1::Float32, p2::Float32, p3::Float32, t::Float32)::Float32
     return p1 + 0.5f0 * t * (
         (p2 - p0) +
@@ -77,6 +109,20 @@ function cubic_interpolate(p0::Float32, p1::Float32, p2::Float32, p3::Float32, t
     )
 end
 
+"""
+    resize_bicubic(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UInt8}
+
+Resize an RGB image to `target_size × target_size` using separable [bicubic interpolation][wiki-bicubic].
+
+# Arguments
+- `img::ViTImage{UInt8}`: Input RGB image with pixel values in `0:255`.
+- `target_size::Integer`: Desired output width and height in pixels (e.g., `224`).
+
+# Returns
+- `ViTImage{UInt8}`: Resized square RGB image of dimensions `target_size × target_size`.
+
+[wiki-bicubic]: https://en.wikipedia.org/wiki/Bicubic_interpolation
+"""
 function resize_bicubic(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UInt8}
     w_in, h_in = Int(img.nx), Int(img.ny)
     w_out = h_out = Int(target_size)
@@ -148,6 +194,21 @@ function resize_bicubic(img::ViTImage{UInt8}, target_size::Integer)::ViTImage{UI
     return ViTImage{UInt8}(Int32(w_out), Int32(h_out), data)
 end
 
+"""
+    normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
+
+Normalize RGB pixel values from `UInt8` to `Float32` using ImageNet channel statistics.
+
+Applies `(pixel - mean) / std` per channel with:
+- `mean = (123.675, 116.280, 103.530)` (R, G, B)
+- `std  = (58.395, 57.120, 57.375)` (R, G, B)
+
+# Arguments
+- `img::ViTImage{UInt8}`: Input RGB image with pixel values in `0:255`.
+
+# Returns
+- `ViTImage{Float32}`: Normalized image with the same dimensions.
+"""
 function normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
     m = (123.675f0, 116.280f0, 103.530f0)
     d = (58.395f0, 57.120f0, 57.375f0)
@@ -162,6 +223,25 @@ function normalize_image(img::ViTImage{UInt8})::ViTImage{Float32}
     return ViTImage{Float32}(img.nx, img.ny, out)
 end
 
+"""
+    preprocess_image(img::ViTImage{UInt8}, config::ViTHyperparams)::ViTImage{Float32}
+
+Resizes `img` to `n_img_size(config) × n_img_size(config)` using the interpolation
+method specified by `config.interpolation`, then applies normalization.
+
+# Arguments
+- `img::ViTImage{UInt8}`: Input RGB image.
+- `config::ViTHyperparams`: Model hyperparameters specifying `img_size` and `interpolation`.
+
+# Returns
+- `ViTImage{Float32}`: Resized and normalized image ready for patch embedding.
+
+# Throws
+- `ArgumentError`: If `config.interpolation` is neither `"bicubic"` nor `"bilinear"`.
+
+# See also
+- [`load_image`](@ref)
+"""
 function preprocess_image(img::ViTImage{UInt8}, config::ViTHyperparams)::ViTImage{Float32}
     target_size = n_img_size(config)
 
