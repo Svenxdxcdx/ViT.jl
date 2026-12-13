@@ -4,7 +4,7 @@ File Layout:
 magic (4 bytes) | hyperparams (28 bytes) | labels (variable size) | tensors (variable size)
 =#
 const GGML_FILE_MAGIC = 0x67676d6c      # "ggml" in ASCII, first 4 bytes of every model file
-const GGML_QNT_VERSION_FACTOR = 1000    # ftype = qnt_version * 1000 + type || % 1000 removes quantization version (bsp 2007 -> 7)
+const GGML_QNT_VERSION_FACTOR = Int32(1000)    # ftype = qnt_version * 1000 + type || % 1000 removes quantization version (bsp 2007 -> 7)
 
 #= ggml_type ids used in the model files (from ggml.h)
     GGML_TYPE_F32  = 0,
