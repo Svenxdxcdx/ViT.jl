@@ -1,9 +1,17 @@
 module VisionTransformer
 
+using LinearAlgebra
+using Images: RGB, N0f8
+using JpegTurbo
+using FileIO
+
+
 include("structs.jl")
+include("ModelLoader.jl")
+include("preprocessing.jl")
 include("patch_embed.jl")
 
-export ViTHyperparams, n_enc_head_dim, n_img_size, n_patch_size, n_img_embd,
-    ViTBlock, ClassifierHead, ViTImageEncoder, ViTModel, ViTImage, ViTParams
 
+export load_image, load_model, preprocess_image
+    
 end
