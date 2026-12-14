@@ -73,7 +73,7 @@ function patch_embed(model::ViTModel, img::ViTImage)
     enc = model.enc_img
 
     hidden_size = hparams.hidden_size
-    n_img_embd = hparams.n_img_embd
+    grid_size = n_img_embd(hparams)
 
     img_size = n_img_size(hparams)
 
@@ -85,8 +85,8 @@ function patch_embed(model::ViTModel, img::ViTImage)
     add_bias!(cur,enc.proj_b)
 
     cur = permutedims(cur, (3,1,2,4))
-    size(cur) == (hidden_size, n_img_embd, n_img_embd, 1) || throw(DimensionMismatch("unexpected permuted output size"))
-    cur = reshape(cur, hidden_size, n_img_embd * n_img_embd, 1, 1)
+    size(cur) == (hidden_size, grid_size, grid_size, 1) || throw(DimensionMismatch("unexpected permuted output size"))
+    cur = reshape(cur, hidden_size, grid_size * grid_size, 1, 1)
 
     cls = reshape(enc.cls_token,hidden_size,1,1,1)
     cur = cat(cls, cur;dims=2)
