@@ -9,6 +9,7 @@ using FileIO
 include("structs.jl")
 include("ModelLoader.jl")
 include("preprocessing.jl")
+include("patch_embed.jl")
 
 
 export load_image, load_model, preprocess_image
