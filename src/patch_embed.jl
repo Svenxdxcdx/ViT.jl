@@ -1,10 +1,10 @@
 """
-    image_to_input_loop(img::ViTImage)
+    image_to_input_loop(img::ViTImage{Float32})
 
 converts img.data into shape (nx,ny,3,1)
 Very literal translation of cpp version, more efficient version coming later 
 """
-function image_to_input_loop(img::ViTImage)
+function image_to_input_loop(img::ViTImage{Float32})
     nx = img.nx
     ny = img.ny
     n = nx * ny
