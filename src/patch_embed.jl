@@ -91,7 +91,9 @@ function patch_embed(model::ViTModel, img::ViTImage)
     cls = reshape(enc.cls_token,hidden_size,1,1,1)
     cur = cat(cls, cur;dims=2)
 
-    size(enc.pe) == size(cur) || throw(DimensionMismatch("Positional embedding dimensions do not match patch embeddings"))
+    pe = reshape(enc.pe, size(enc.pe)..., 1)
+
+    size(pe) == size(cur) || throw(DimensionMismatch("Positional embedding dimensions do not match patch embeddings"))
     cur .+= enc.pe
     
     return cur

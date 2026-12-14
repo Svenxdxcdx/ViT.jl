@@ -1,4 +1,4 @@
-using VisionTransformer: image_to_input_loop, conv2d_sk_p0_loop,add_bias!
+using VisionTransformer: image_to_input_loop, conv2d_sk_p0_loop,add_bias!,patch_embed
 @testset "image_to_input_loop" begin
     img = ViTImage{Float32}(2,2,Float32.(1:12))
     A = image_to_input_loop(img)
@@ -99,4 +99,58 @@ end
         @test_throws DimensionMismatch add_bias!(inp,zeros(Float32,1,1,3))
         @test_throws DimensionMismatch add_bias!(inp,zeros(Float32,2,1,1))
     end
+end
+
+@testset "patch_embed" begin
+    hparams = ViTHyperparams(
+        hidden_size = Int32(2),
+        img_size = Int32(4),
+        patch_size = Int32(2)
+    )
+
+    proj_w = ones(Float32,2,2,3,2)
+    proj_b = zeros(Float32,1,1,2)
+
+    cls_token = zeros(Float32,2,1,1)
+    pe = zeros(Float32,2,5,1)
+
+    enc = ViTImageEncoder(
+        pe,
+        cls_token,
+        proj_w,
+        proj_b,
+        ViTBlock{Float32}[]
+    )
+
+    classifier = ClassifierHead(
+        zeros(Float32,2),
+        zeros(Float32,2),
+        zeros(Float32,2,2),
+        zeros(Float32,2)
+    )
+    model = ViTModel(
+        hparams,
+        enc,
+        classifier,
+        Dict{String,Array}()
+    )
+
+    img = ViTImage(
+        Int32(4),
+        Int32(4),
+        ones(Float32,4*4*3)
+    )
+    result = patch_embed(model,img)
+
+    @test size(result) == (2,5,1,1)
+
+    @test result[:,2:5,1,1] == fill(Float32(12),2,4)
+
+    @test result[:,1,1,1] == zeros(Float32,2)
+
+    wrong_img = ViTImage(
+        Int32(8), Int32(8),
+        ones(Float32,8*8*3)
+    )
+    @test_throws ArgumentError patch_embed(model,wrong_img)
 end
