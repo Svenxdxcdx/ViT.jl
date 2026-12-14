@@ -3,8 +3,10 @@ Model loader for GGML files.
 File Layout:
 magic (4 bytes) | hyperparams (28 bytes) | labels (variable size) | tensors (variable size)
 =#
-const GGML_FILE_MAGIC = 0x67676d6c      # "ggml" in ASCII, first 4 bytes of every model file
+const GGML_FILE_MAGIC = 0x67676d6c             # "ggml" in ASCII, first 4 bytes of every model file
 const GGML_QNT_VERSION_FACTOR = Int32(1000)    # ftype = qnt_version * 1000 + type || % 1000 removes quantization version (bsp 2007 -> 7)
+const N_GLOBAL_TENSORS = 8                     # cls_token, pos_emb, patch_emb (weight, bias), norm (weight, bias), head (weight, bias)
+const N_TENSORS_PER_BLOCK = 12                 # norm1, qkv, proj, norm2, mlp.fc1, mlp.fc2 weight and bias for each block 
 
 #= ggml_type ids used in the model files (from ggml.h)
     GGML_TYPE_F32  = 0,
@@ -127,19 +129,49 @@ end
     load_model(path::AbstractString)
 
 Load a GGML model from the specified file path.
-load_model(path) -> (hyperparams::ViTHyperparams, tensors::Dict{String, Array})
+load_model(path) -> ViTModel{Float32}
 """
 function load_model(path::AbstractString)
     open(path, "r") do f
         check_magic(f)
         hp = read_hyperparams(f)
         labels = read_labels(f)
-        tensors = read_all_tensors(f)
+        raw_tensors = read_all_tensors(f)
         hyperparams = ViTHyperparams(hidden_size = hp.hidden_size, num_hidden_layers = hp.num_hidden_layers,
                                      num_attention_heads = hp.num_attention_heads,
                                      num_classes = hp.num_classes, patch_size = hp.patch_size, img_size = hp.img_size, ftype = hp.ftype, labels = labels)
         
+        # Check Tensor Count: 8 global + 12 per block
+        expected_tensors = N_GLOBAL_TENSORS + N_TENSORS_PER_BLOCK * hp.num_hidden_layers
+        length(raw_tensors) == expected_tensors || error("Model file has $(length(raw_tensors)) tensors, but $expected_tensors were expected")
+
+        # Convert Float16 tensors to Float32 for consistency 
+        tensors_32 = Dict{String, Array}(name => convert(Array{Float32}, i) for (name, i) in raw_tensors)
+
+        layers_32 = [ViTBlock{Float32}(
+            tensors_32["blocks.$(i).norm1.weight"], tensors_32["blocks.$(i).norm1.bias"],
+            tensors_32["blocks.$(i).attn.qkv.weight"], tensors_32["blocks.$(i).attn.qkv.bias"],
+            tensors_32["blocks.$(i).attn.proj.weight"], tensors_32["blocks.$(i).attn.proj.bias"],
+            tensors_32["blocks.$(i).norm2.weight"], tensors_32["blocks.$(i).norm2.bias"],
+            tensors_32["blocks.$(i).mlp.fc1.weight"], tensors_32["blocks.$(i).mlp.fc1.bias"],
+            tensors_32["blocks.$(i).mlp.fc2.weight"], tensors_32["blocks.$(i).mlp.fc2.bias"]
+        ) for i in 0:hp.num_hidden_layers-1]
         
-        return hyperparams, tensors
+        # image encode
+        enc_img = ViTImageEncoder{Float32}(
+            tensors_32["pos_embed"],
+            tensors_32["cls_token"],
+            tensors_32["patch_embed.proj.weight"],
+            reshape(tensors_32["patch_embed.proj.bias"], (1, 1, Int(hp.hidden_size))),  # reshape bias to match dimensions
+            layers_32
+        )
+
+        # classifier
+        classifier = ClassifierHead{Float32}(
+            tensors_32["norm.weight"], tensors_32["norm.bias"],
+            tensors_32["head.weight"], tensors_32["head.bias"]
+        )
+        
+        return ViTModel(hyperparams, enc_img, classifier, tensors_32)
     end
 end
