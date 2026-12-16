@@ -10,11 +10,12 @@ makedocs(;
     format=Documenter.HTML(;
         canonical="https://Svenxdxcdx.github.io/VisionTransformer.jl",
         edit_link="master",
-        assets=String[],
+        assets=["assets/mermaid.js"],
     ),
     pages=[
         "Home" => "index.md",
         "Getting Started" => "getting_started.md",
+        "Software Architecture" => "sw_architecture.md",
         "API Reference" => "api.md"
     ],
 )

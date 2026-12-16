@@ -13,6 +13,7 @@ Currently, our port already supports model loading for f16 and f32 GGML model fi
 ## Documentation
 
 - [Getting Started](@ref): Installation Guide, local model setup and reference examples
+- [Software Architecture](@ref) explains how the source files work together.
 - [API Reference](@ref): Exports docstrings
 
 ## References
