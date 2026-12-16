@@ -1,8 +1,20 @@
 """
     image_to_input_loop(img::ViTImage{Float32})
 
-converts img.data into shape (nx,ny,3,1)
-Very literal translation of cpp version, more efficient version coming later 
+Convert the interleaved pixel data of `img` into a `(nx, ny, 3, 1)` array, using explicit loops.
+
+Literal translation of the input-copy loop in `vit_encode_image` of vit.cpp. It serves as the
+reference implementation for [`image_to_input`](@ref)
+
+# Arguments
+- `img::ViTImage{Float32}`: Preprocessed image with interleaved RGB data `[R1, G1, B1, R2, ...]`,
+  stored row by row, of length `3 * nx * ny`.
+
+# Returns
+- `Array{Float32,4}`: Array of size `(nx, ny, 3, 1)`, indexed as `[x, y, channel, 1]`.
+
+# See also
+- [`image_to_input`](@ref)
 """
 function image_to_input_loop(img::ViTImage{Float32})
     nx = img.nx
@@ -19,11 +31,57 @@ function image_to_input_loop(img::ViTImage{Float32})
 end
 
 """
+    image_to_input(img::ViTImage{Float32})
+
+Convert the interleaved pixel data of `img` into a `(nx, ny, 3, 1)` array using `reshape` and `permutedims`.
+
+Produces the same result as [`image_to_input_loop`](@ref). The result is a contiguous copy
+(a plain `Array`, not a lazy view).
+
+# Arguments
+- `img::ViTImage{Float32}`: Preprocessed image with interleaved RGB data of length `3 * nx * ny`.
+
+# Returns
+- `Array{Float32,4}`: Array of size `(nx, ny, 3, 1)`, indexed as `[x, y, channel, 1]`.
+
+# Throws
+- `DimensionMismatch`: If `length(img.data)` is not `3 * nx * ny`.
+
+# See also
+- [`image_to_input_loop`](@ref)
+"""
+function image_to_input(img::ViTImage{Float32})
+    nx = img.nx
+    ny = img.ny
+
+    data = permutedims(reshape(img.data, (3,nx,ny,1)), (2,3,1,4))
+
+    return data
+end
+
+"""
     conv2d_sk_p0_loop(kernel::AbstractArray{<:Real,4}, inp::AbstractArray{<:Float32,4})
 
-Emulates result of ggml_conv_2d_sk_p0 with loops to first ensure correctness. Later will add a function without loop.
-Input shapes kernel: (kw, kh, c_in, c_out), inp: (w, h, c_in,1), output: (w ÷ kw, h ÷ kh, c_out,1)
-returns Float32
+Convolution with stride equal to the kernel size and no padding, written with explicit loops.
+
+Emulates `ggml_conv_2d_sk_p0` from ggml. The windows do not overlap, so each output entry is
+the sum over one `kw × kh × c_in` window multiplied elementwise with one filter. The kernel is not flipped.
+
+# Arguments
+- `kernel::AbstractArray{<:Real,4}`: Filters of size `(kw, kh, c_in, c_out)`.
+- `inp::AbstractArray{Float32,4}`: Input of size `(w, h, c_img, 1)`.
+
+# Returns
+- `Array{Float32,4}`: Output of size `(w ÷ kw, h ÷ kh, c_out, 1)`.
+
+# Throws
+- `DimensionMismatch`: If the channel counts of `kernel` and `inp` differ.
+- `ArgumentError`: If the batch size of `inp` is not `1`.
+- `DimensionMismatch`: If `w` or `h` is not divisible by `kw` or `kh`.
+
+# See also
+- [`add_bias!`](@ref)
+- [`patch_embed`](@ref)
 """
 function conv2d_sk_p0_loop(kernel::AbstractArray{<:Real,4}, inp::AbstractArray{Float32,4})
     kw, kh, c_in, c_out = size(kernel)
@@ -53,7 +111,23 @@ end
 """
     add_bias(out::AbstractArray{Float32,4}, bias::AbstractArray{<:Real,3})
 
-out: (w, h, c, 1), bias: (1, 1, c)
+Add one bias value per filter to `out`, in place.
+
+Entry `bias[1, 1, f]` is added to every position of the `f`-th filter of `out`.
+Corresponds to the `ggml_repeat` and `ggml_add_inplace` pair in vit.cpp.
+
+# Arguments
+- `out::AbstractArray{Float32,4}`: Array of size `(w, h, c, 1)`. Modified in place.
+- `bias::AbstractArray{<:Real,3}`: Bias of size `(1, 1, c)`. Not modified.
+
+# Returns
+- `out`: The same array, after adding the bias.
+
+# Throws
+- `DimensionMismatch`: If `size(bias)` is not `(1, 1, size(out, 3))`.
+
+# See also
+- [`conv2d_sk_p0_loop`](@ref)
 """
 function add_bias!(out::AbstractArray{Float32,4}, bias::AbstractArray{<:Real,3})
     size(bias) == (1,1,size(out,3)) || throw(DimensionMismatch("expected bias of size (1, 1, $(size(out,3))), got $(size(bias))"))
@@ -65,8 +139,28 @@ end
 """
     patch_embed(model::ViTModel, img::ViTImage)
 
-Embeds an image into patches for the Vision Transformer.
-Further explanation will be added later during development
+Turn a preprocessed image into the token matrix that enters the transformer blocks.
+
+Splits the image into non-overlapping patches and projects each patch linearly
+(convolution plus bias), prepends the class token and adds the position embedding.
+Port of the patch embedding part of `vit_encode_image` in vit.cpp.
+
+# Arguments
+- `model::ViTModel`: Model providing `hparams` and the encoder weights `proj_w`, `proj_b`, `cls_token` and `pe`.
+- `img::ViTImage`: Preprocessed image of size `img_size × img_size`.
+
+# Returns
+- `Array{Float32,4}`: Token matrix of size `(hidden_size, n_patches + 1, 1, 1)`, e.g. `(192, 197, 1, 1)`
+  for the tiny model. Column 1 is the class token, followed by the patch tokens ordered row by row.
+
+# Throws
+- `ArgumentError`: If the image size is not `n_img_size(model.hparams)` in both directions.
+- `DimensionMismatch`: If the shapes of the intermediate results or of the position embedding do not match.
+
+# See also
+- [`preprocess_image`](@ref)
+- [`conv2d_sk_p0_loop`](@ref)
+- [`add_bias!`](@ref)
 """
 function patch_embed(model::ViTModel, img::ViTImage)
     hparams = model.hparams
