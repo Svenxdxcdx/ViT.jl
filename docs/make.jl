@@ -8,7 +8,7 @@ makedocs(;
     authors="Sven Hoferichter <s.hoferichter@campus.tu-berlin.de>, Author 2 <email>, Author 3 <email>, Author 4 <email>",
     sitename="VisionTransformer.jl",
     format=Documenter.HTML(;
-        canonical="https://Svenxdxcdx.github.io/VisionTransformer.jl",
+        canonical="https://Svenxdxcdx.github.io/ViT.jl",
         edit_link="master",
         assets=["assets/mermaid.js"],
     ),
@@ -21,6 +21,6 @@ makedocs(;
 )
 
 deploydocs(;
-    repo="github.com/Svenxdxcdx/VisionTransformer.jl",
+    repo="github.com/Svenxdxcdx/ViT.jl",
     devbranch="master",
 )
