@@ -17,7 +17,7 @@ Depth = 2
 using Pkg
 
 # Option 1: Install directly from GitHub
-Pkg.add(url="[https://github.com/Svenxdxcdx/VisionTransformer.jl](https://github.com/Svenxdxcdx/VisionTransformer.jl)")
+Pkg.add(url="https://github.com/Svenxdxcdx/ViT.jl")
 
 # Option 2: Use a local clone (run from the repository root)
 Pkg.activate(".")
@@ -26,7 +26,31 @@ Pkg.instantiate()
 
 ## Model Weights and Test Images
 
-TODO
+!!! note "Model binaries are not tracked in Git"
+    To keep the repository lightweight and fast to clone, pre-trained model weight files (`.bin`) are excluded from Git history and distributed via GitHub Releases instead.
+
+### Model Weights
+
+Pre-trained GGML model binaries compatible with the current implementation (`f16` precision) are available on the [`models_binary_milestone_01`](https://github.com/Svenxdxcdx/ViT.jl/releases/tag/models_binary_milestone_01) release page:
+
+| Model | Precision | Size | Download |
+| :--- | :--- | :--- | :--- |
+| `tiny-f16.bin` | `Float16` | ~11.1 MB | [Download](https://github.com/Svenxdxcdx/ViT.jl/releases/download/models_binary_milestone_01/tiny-f16.bin) |
+| `small-f16.bin` | `Float16` | ~42.4 MB | [Download](https://github.com/Svenxdxcdx/ViT.jl/releases/download/models_binary_milestone_01/small-f16.bin) |
+
+Download at least `tiny-f16.bin` and place it in `test/data/models/` (gitignored) so both examples and the full model-loader test suite can find it.
+
+### Test Images
+
+Download `<images.zip>` from the [`models_binary_milestone_01`](https://github.com/Svenxdxcdx/ViT.jl/releases/tag/models_binary_milestone_01) release and extract the image files into `test/data/images/` (relative to the repository root):
+
+```bash
+mkdir -p test/data/images
+unzip <images.zip> -d test/data/
+```
+
+Make sure the image files sit directly inside `test/data/images/` (not nested in `test/data/images/images/`) so preprocessing examples and tests can find them.
+
 
 ## Quick Example
 
