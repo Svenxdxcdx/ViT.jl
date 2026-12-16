@@ -11,6 +11,10 @@ It classifies images using pre-trained models and supports both full-precision a
 
 ## Example
 
+## Architecture Overview
+![Vision Transformer architecture](docs/pictures/vit_figure.png)
+*Figure: Dosovitskiy et al., "An Image is Worth 16x16 Words" (2020).*
+
 ## Installation
 ```julia
 using Pkg
