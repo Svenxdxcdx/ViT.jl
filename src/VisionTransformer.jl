@@ -12,6 +12,6 @@ include("preprocessing.jl")
 include("patch_embed.jl")
 
 
-export load_image, load_model, preprocess_image
+export load_image, load_model, preprocess_image, patch_embed
     
 end
