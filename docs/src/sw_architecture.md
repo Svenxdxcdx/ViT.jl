@@ -57,7 +57,7 @@ using VisionTransformer
 model = load_model(model_path)
 image = load_image(image_path)
 input = preprocess_image(image, model.hparams)
-tokens = VisionTransformer.patch_embed(model, input)
+tokens = patch_embed(model, input)
 ```
 
 With the default configuration, a 224 × 224 image yields a 14 × 14 grid of
