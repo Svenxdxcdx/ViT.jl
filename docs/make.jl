@@ -1,5 +1,6 @@
 using VisionTransformer
 using Documenter
+using DocumenterMermaid
 
 DocMeta.setdocmeta!(VisionTransformer, :DocTestSetup, :(using VisionTransformer); recursive=true)
 
