@@ -1,4 +1,4 @@
-using VisionTransformer: image_to_input_loop, conv2d_sk_p0_loop,add_bias!,patch_embed
+using VisionTransformer: image_to_input_loop, conv2d_sk_p0_loop,add_bias!,patch_embed,image_to_input
 @testset "image_to_input_loop" begin
     img = ViTImage{Float32}(2,2,Float32.(1:12))
     A = image_to_input_loop(img)
@@ -16,6 +16,25 @@ using VisionTransformer: image_to_input_loop, conv2d_sk_p0_loop,add_bias!,patch_
     @test A[2,2,1,1] == 10
     @test A[2,2,2,1] == 11
     @test A[2,2,3,1] == 12
+end
+
+@testset "image_to_input" begin
+    img = ViTImage{Float32}(2,2,Float32.(1:12))
+    A = image_to_input(img)
+   
+    @test typeof(A) == Array{Float32,4}
+    @test size(A) == (2,2,3,1)
+
+    @test A == image_to_input_loop(img)
+
+    # non-square image: catches nx/ny mix-ups that a square one hides
+    img2 = ViTImage{Float32}(3, 2, Float32.(1:18))
+    @test image_to_input(img2) == image_to_input_loop(img2)
+
+    #test throw DimensionMismatch
+    img_wrong_dim = ViTImage(Int32(4),Int32(4),rand(Float32,20))
+    @test_throws DimensionMismatch image_to_input(img_wrong_dim)
+
 end
 
 @testset "conv2d_sk_p0_loop" begin
