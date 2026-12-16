@@ -18,7 +18,7 @@ It classifies images using pre-trained models and supports both full-precision a
 using Pkg
 
 # Option 1: Install directly from GitHub
-Pkg.add(url="=https://github.com/Svenxdxcdx/ViT.jl")f
+Pkg.add(url="=https://github.com/Svenxdxcdx/ViT.jl")
 
 # Option 2: Use a local clone (run from the repository root)
 Pkg.activate(".")
