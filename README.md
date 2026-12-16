@@ -9,9 +9,31 @@
 VisionTransformer.jl is a Julia implementation of the Vision Transformer (ViT), based on [vit.cpp](https://github.com/staghado/vit.cpp).
 It classifies images using pre-trained models and supports both full-precision and quantized weights.
 
-## Installation
-
 ## Example
+
+## Installation
+```julia
+using Pkg
+
+# Option 1: Install directly from GitHub
+Pkg.add(url="[https://github.com/Svenxdxcdx/VisionTransformer.jl](https://github.com/Svenxdxcdx/VisionTransformer.jl)")
+
+# Option 2: Use a local clone (run from the repository root)
+Pkg.activate(".")
+Pkg.instantiate()
+```
+## Documentation
+
+The documentation is generated with Documenter.jl and includes a getting started guide and the API reference.
+To build it locally from the repository root use the following commands:
+
+```bash
+julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+julia --project=docs docs/make.jl
+python3 -m http.server -d docs/build 8000
+```
+
+Then open http://localhost:8000 in your browser.
 
 ## Links
 
