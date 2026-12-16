@@ -71,4 +71,31 @@ Alternatively, press `]` in the Julia REPL to enter `pkg>` mode and run `activat
 
 ```bash
 julia --project=. -e 'using Pkg; Pkg.test()'
+
+## Test Coverage
+
+You can measure test coverage to see how much of the package source code is exercised by the test suite. Coverage data is generated using Julia's built-in coverage instrumentation and processed with [`Coverage.jl`](https://github.com/JuliaCI/Coverage.jl).
+
+Run the following commands from the repository root:
+
+```julia
+using Pkg
+Pkg.activate(".")
+
+# Run the test suite with coverage instrumentation
+Pkg.test(coverage=true)
+
+# Install Coverage.jl if it is not already available
+Pkg.add("Coverage")
+
+using Coverage
+
+# Process coverage data from the source directory
+covered, total = get_summary(process_folder("src"))
+
+# Display the overall coverage percentage
+println("Coverage: ", round(100 * covered / total; digits=2), "%")
+```
+
+**Note:** Coverage data files (`.cov`) are generated alongside the source files during testing. The `process_folder("src")` command collects these files and calculates the overall coverage. Make sure to run the tests with `coverage=true` before processing the coverage data.
 ```
