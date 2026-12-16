@@ -31,10 +31,16 @@ const TINY = joinpath(@__DIR__, "data", "models", "tiny-f16.bin")
         @test_throws ArgumentError read_next_tensor(io)   # Q4_0 not supported yet
     end
     if isfile(TINY)
-        hp, tensors = load_model(TINY)
+        model = load_model(TINY)
+        hp = model.hparams
+
+        @testset "returns ViTModel" begin
+            @test model isa ViTModel{Float32}
+            @test model.enc_img isa ViTImageEncoder{Float32}
+            @test model.classifier isa ClassifierHead{Float32}
+        end
 
         @testset "hyperparams" begin
-            @test hp isa ViTHyperparams
             @test hp.hidden_size == 192
             @test hp.num_hidden_layers == 12
             @test hp.num_attention_heads == 3
@@ -50,12 +56,32 @@ const TINY = joinpath(@__DIR__, "data", "models", "tiny-f16.bin")
         end
 
         @testset "tensors" begin
-            @test length(tensors) == 152
-            @test size(tensors["pos_embed"]) == (192, 197, 1)
-            @test size(tensors["patch_embed.proj.weight"]) == (16, 16, 3, 192)
-            @test size(tensors["blocks.0.attn.qkv.weight"]) == (192, 576)
-            @test eltype(tensors["blocks.0.attn.qkv.weight"]) == Float16
-            @test eltype(tensors["blocks.0.attn.qkv.bias"]) == Float32
+            @test length(model.tensors) == 152
+            @test all(eltype(t) == Float32 for t in values(model.tensors))
+        end
+
+        @testset "encoder" begin
+            enc = model.enc_img
+            @test length(enc.layers) == hp.num_hidden_layers
+            @test size(enc.pe) == (192, 197, 1)
+            @test size(enc.cls_token) == (192, 1, 1)
+            @test size(enc.proj_w) == (16, 16, 3, 192)
+            @test size(enc.proj_b) == (1, 1, 192)
+        end
+
+        @testset "block shapes" begin
+            b = model.enc_img.layers[1]
+            @test size(b.norm1_w) == (192,)
+            @test size(b.qkv_w) == (192, 576)
+            @test size(b.proj_w) == (192, 192)
+            @test size(b.mlp_lin1_w) == (192, 768)
+            @test size(b.mlp_lin2_w) == (768, 192)
+        end
+
+        @testset "classifier" begin
+            @test size(model.classifier.norm_w) == (192,)
+            @test size(model.classifier.head_w) == (192, 1000)
+            @test size(model.classifier.head_b) == (1000,)
         end
     else
         @warn "tiny-f16.bin not found, skipping model loader tests"
