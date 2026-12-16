@@ -6,6 +6,22 @@ VisionTransformer.jl turns an RGB image into a sequence of tokens. The loaded
 model supplies both the settings for image preprocessing and the learned weights
 for patch embedding.
 
+## Component architecture
+
+Solid arrows show which files the module includes. Dashed arrows point to
+the file that defines the shared types each component uses.
+
+```mermaid
+flowchart TD
+    VT["VisionTransformer.jl"] --> M["ModelLoader.jl"]
+    VT --> P["preprocessing.jl"]
+    VT --> E["patch_embed.jl"]
+    VT --> S["structs.jl"]
+    M -.->|Model types| S
+    P -.->|Image and configuration types| S
+    E -.->|Model and image types| S
+```
+
 ## Data flow
 
 ```mermaid
