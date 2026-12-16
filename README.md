@@ -17,4 +17,4 @@ It classifies images using pre-trained models and supports both full-precision a
 
 - [vit.cpp](https://github.com/staghado/vit.cpp) (original C++ implementation)
 - [ggml](https://github.com/ggml-org/ggml)
-- [ViT paper: An Image is Worth 16x16 Words](https://arxiv.org/abs/2010.11929)
+- ViT paper:  [An Image is Worth 16x16 Words](https://arxiv.org/abs/2010.11929)
