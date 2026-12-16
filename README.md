@@ -9,8 +9,6 @@
 VisionTransformer.jl is a Julia implementation of the Vision Transformer (ViT), based on [vit.cpp](https://github.com/staghado/vit.cpp).
 It classifies images using pre-trained models and supports both full-precision and quantized weights.
 
-## Example
-
 ## Architecture Overview
 ![Vision Transformer architecture](docs/pictures/vit_figure.png)
 *Figure: Dosovitskiy et al., "An Image is Worth 16x16 Words" (2020).*
@@ -26,6 +24,10 @@ Pkg.add(url="[https://github.com/Svenxdxcdx/VisionTransformer.jl](https://github
 Pkg.activate(".")
 Pkg.instantiate()
 ```
+
+## Example
+
+
 ## Documentation
 
 The documentation is generated with Documenter.jl and includes a getting started guide and the API reference.
