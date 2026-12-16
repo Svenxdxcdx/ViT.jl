@@ -173,7 +173,7 @@ function patch_embed(model::ViTModel, img::ViTImage)
 
     img.nx == img_size && img.ny == img_size || throw(ArgumentError("Image size does not match expected size"))
 
-    data = image_to_input_loop(img)
+    data = image_to_input(img)
     cur = conv2d_sk_p0_loop(enc.proj_w, data)
 
     add_bias!(cur,enc.proj_b)
